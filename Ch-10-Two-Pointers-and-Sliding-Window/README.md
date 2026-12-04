@@ -86,6 +86,7 @@ For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](.
 | Difficulty | Platform | Question | Subtopic | Local question | Local solution | Status |
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | Two Pointers / reverse string scan | N/A | N/A | To Do |
+| Easy | LeetCode | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | Fixed sliding window / hash set | [Question](./02_Sliding_Window/LeetCode/Contains%20Duplicate%20II/Question.md) | [Solution](./02_Sliding_Window/LeetCode/Contains%20Duplicate%20II/doc/Approch1.md) | Completed |
 | Easy | LeetCode | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i) | Fixed Sliding Window | N/A | N/A | To Do |
 | Easy | LeetCode | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | Two Pointers / in-place compaction | N/A | N/A | To Do |
 | Easy | LeetCode | [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) | Two Pointers / opposite ends | N/A | N/A | To Do |

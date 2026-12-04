@@ -23,7 +23,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 07 | Strings | 9 |
 | 08 | Searching Algorithms | 20 |
 | 09 | Sorting Algorithms | 20 |
-| 10 | Two Pointers & Sliding Window | 20 |
+| 10 | Two Pointers & Sliding Window | 21 |
 | 11 | Linked Lists | 36 |
 | 12 | Stacks | 15 |
 | 13 | Queues | 7 |
@@ -118,7 +118,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | [Solution 1](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch1.md) · [Solution 2](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Rotate Array](https://leetcode.com/problems/rotate-array/) | In-place array rotation | N/A | N/A | To Do |
 | Medium | LeetCode | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Two-dimensional array transformation | N/A | N/A | To Do |
-| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | N/A | N/A | To Do |
+| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
 | Medium | LeetCode | [Game of Life](https://leetcode.com/problems/game-of-life/) | In-place 2D array simulation | N/A | N/A | To Do |
 | Medium | LeetCode | [Rotate Image](https://leetcode.com/problems/rotate-image/) | In-place matrix transpose and reverse | N/A | N/A | To Do |
 | Medium | LeetCode | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Prefix sums / count subarrays | N/A | N/A | To Do |
@@ -216,6 +216,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | Two Pointers / reverse string scan | N/A | N/A | To Do |
+| Easy | LeetCode | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | Fixed sliding window / hash set | [Question](./Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/LeetCode/Contains%20Duplicate%20II/Question.md) | [Solution](./Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/LeetCode/Contains%20Duplicate%20II/doc/Approch1.md) | Completed |
 | Easy | LeetCode | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i) | Fixed Sliding Window | N/A | N/A | To Do |
 | Easy | LeetCode | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | Two Pointers / in-place compaction | N/A | N/A | To Do |
 | Easy | LeetCode | [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) | Two Pointers / opposite ends | N/A | N/A | To Do |
@@ -422,7 +423,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Permutations](https://leetcode.com/problems/permutations) | Permutations of Distinct Numbers | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Rat in a Maze](https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1) | Backtracking | N/A | N/A | To Do |
 | Medium | LeetCode | [Subsets II](https://leetcode.com/problems/subsets-ii) | Subsets with Duplicates | N/A | N/A | To Do |
-| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | N/A | N/A | To Do |
+| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | [Question](./Ch-16-Recursion/leetcode/Subsets/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Subsets/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Word Search](https://leetcode.com/problems/word-search) | 2D Grid DFS Backtracking | N/A | N/A | To Do |
 #### Hard / Advanced
 
