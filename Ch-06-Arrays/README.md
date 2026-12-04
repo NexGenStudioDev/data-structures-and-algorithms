@@ -59,6 +59,8 @@ These costs use common DSA models. State assumptions when they matter, and check
 
 For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](../Abhishek%20tracker.md). LeetCode questions are linked below.
 
+For matrix problems across all three platforms, see the [2D arrays practice roadmap](./04-Multidimensional%20Arrays/2D/README.md#practice-roadmap-for-2d-arrays).
+
 [Abhishek tracker](../Abhishek%20tracker.md) · [Akanksha tracker](../Akanksha%20tracker.md)
 
 
