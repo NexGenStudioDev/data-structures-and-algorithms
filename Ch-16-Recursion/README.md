@@ -149,6 +149,8 @@ For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](.
 
 For the linked Easy / Medium / Advanced question list and repository-based completion status, see the [Recursion Practice Tracker](./Practice-Tracker.md).
 
+To practice recursive branching, try the [Subsets question](./leetcode/Subsets/Question.md) and its [backtracking walkthrough](./leetcode/Subsets/docs/Approch2.md).
+
 Master recursion progressively from linear basics to advanced branching:
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local solution | Status |
