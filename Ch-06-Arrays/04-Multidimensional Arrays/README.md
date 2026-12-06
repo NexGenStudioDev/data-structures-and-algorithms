@@ -18,6 +18,8 @@ Move:
 1. **Transpose Matrix:** Swap `matrix[i][j]` with `matrix[j][i]` for $i < j$.
 2. **Reverse Each Row:** Swap `matrix[i][left]` with `matrix[i][right]`.
 
+For a separate result matrix, rectangular inputs, and non-quarter-turn angles, see [2D Array Rotation Using Extra Space](./2D%20Rotate/Ch1_2D-Array-%20Rotation-Using-Extra-%20Space/README%20%281%29.md).
+
 ### 3. 2D Prefix Sum Array
 Query any submatrix sum in $O(1)$ time:
 $$\text{prefix}[r][c] = \text{mat}[r-1][c-1] + \text{prefix}[r-1][c] + \text{prefix}[r][c-1] - \text{prefix}[r-1][c-1]$$
