@@ -2,7 +2,7 @@
 
 Use the [handbook](../README.md) for the numbered chapters and the [study roadmap](./Zero-to-Monster.md) for daily practice and revision. The phases below follow prerequisites across chapters.
 
-**Available** links to existing notes, an implementation, or a worked example. **Planned** links to a reserved topic directory. A row with both labels has some material and specific gaps to fill.
+**Available** links to existing notes, a problem statement, an implementation, or a worked example. **Planned** links to a reserved topic directory. A row with both labels has some material and specific gaps to fill.
 
 | Priority | Use |
 |---|---|
@@ -254,20 +254,20 @@ Use the [handbook](../README.md) for the numbered chapters and the [study roadma
 
 | Topic | Concepts and variations | Priority | Material |
 |---|---|:---:|---|
-| Greedy Fundamentals | Local optimum, global optimum | P1 | [Available](../Ch-25-Greedy-Algorithms/README.md#-when-does-greedy-work) |
-| Greedy Choice Property | Validity of local decisions | P1 | [Available](../Ch-25-Greedy-Algorithms/README.md#-when-does-greedy-work) |
-| Optimal Substructure | Optimal solutions to subproblems | P1 | [Available](../Ch-25-Greedy-Algorithms/README.md#-when-does-greedy-work) |
-| Correctness Proofs | Exchange argument, staying-ahead proof, invariant-based proof | P1 | [Planned · Exchange Argument](../Ch-25-Greedy-Algorithms/04-Exchange-Argument) · [Planned · Staying Ahead](../Ch-25-Greedy-Algorithms/05-Staying-Ahead) · [Planned · Greedy Invariants](../Ch-25-Greedy-Algorithms/06-Greedy-Invariants) |
-| Array Greedy | Jump Game, Assign Cookies, Boats to Save People | P1 | [Planned · Jump Game](../Ch-25-Greedy-Algorithms/07-Jump-Game) · [Planned · Assign Cookies](../Ch-25-Greedy-Algorithms/08-Assign-Cookies) · [Planned · Boats to Save People](../Ch-25-Greedy-Algorithms/09-Boats-to-Save-People) |
-| String Greedy | Minimum Food Buckets, Partition Labels | P1 | [Planned · Minimum Food Buckets](../Ch-25-Greedy-Algorithms/10-Minimum-Food-Buckets) · [Planned · Partition Labels](../Ch-25-Greedy-Algorithms/11-Partition-Labels) |
-| Interval Greedy | Activity Selection, Interval Scheduling | P1 | [Planned · Interval Scheduling and Activity Selection](../Ch-32-Interval-Algorithms-and-Sweep-Line/05-Interval-Scheduling-and-Activity-Selection) |
-| Resource Allocation | Fractional Knapsack | P1 | [Planned · Fractional Knapsack](../Ch-25-Greedy-Algorithms/12-Fractional-Knapsack) |
-| Scheduling | Job Sequencing, deadline scheduling | P1 | [Planned · Job Sequencing and Deadlines](../Ch-25-Greedy-Algorithms/13-Job-Sequencing-and-Deadlines) |
-| Heap-Based Greedy | Huffman Coding, Optimal Merge Pattern | P1 | [Planned · Huffman Coding](../Ch-25-Greedy-Algorithms/14-Huffman-Coding) · [Planned · Optimal Merge Pattern](../Ch-25-Greedy-Algorithms/15-Optimal-Merge-Pattern) |
+| Greedy Fundamentals | Local optimum, global optimum | P1 | [Available](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#1-what-is-a-greedy-algorithm) |
+| Greedy Choice Property | Validity of local decisions | P1 | [Available](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#greedy-choice-property) |
+| Optimal Substructure | Optimal solutions to subproblems | P1 | [Available](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#optimal-substructure) |
+| Correctness Proofs | Exchange argument, staying-ahead proof, invariant-based proof | P1 | [Available](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#5-how-to-prove-a-greedy-choice) |
+| Array Greedy | Matching, pairing, and reachability | P1 | [Planned · LeetCode practice](../Ch-25-Greedy-Algorithms/LeetCode) |
+| String Greedy | Local placement and string partitioning | P1 | [Planned · LeetCode practice](../Ch-25-Greedy-Algorithms/LeetCode) |
+| Interval Greedy | Activity Selection, Interval Scheduling | P1 | [Available · Workshop scheduling](../Ch-25-Greedy-Algorithms/02-Greedy-Implementation/README.md#3-sort-and-scan--workshop-scheduling) · [Planned · Interval Scheduling and Activity Selection](../Ch-32-Interval-Algorithms-and-Sweep-Line/05-Interval-Scheduling-and-Activity-Selection) |
+| Resource Allocation | Fractional Knapsack | P1 | [Available · Fractional budget](../Ch-25-Greedy-Algorithms/02-Greedy-Implementation/README.md#5-sort-by-priority--fractional-budget) |
+| Scheduling | Job Sequencing, deadline scheduling | P1 | Planned |
+| Heap-Based Greedy | Huffman Coding, Optimal Merge Pattern | P1 | [Available · Minimum merge cost](../Ch-25-Greedy-Algorithms/02-Greedy-Implementation/README.md#6-min-heap--minimum-merge-cost) · Planned · Huffman Coding |
 | Graph Greedy | Dijkstra, Prim, Kruskal, Boruvka | P1 | [Available](../Ch-23-Advanced-Graph-Algorithms/README.md#-shortest-path-algorithms-comparison) · [Planned · Prim](../Ch-23-Advanced-Graph-Algorithms/03-Minimum-Spanning-Trees/01-Prim) · [Planned · Kruskal](../Ch-23-Advanced-Graph-Algorithms/03-Minimum-Spanning-Trees/02-Kruskal) · [Planned · Boruvka](../Ch-23-Advanced-Graph-Algorithms/03-Minimum-Spanning-Trees/03-Boruvka) |
-| Advanced Greedy | Matroids, optimization constraints | P3 | [Planned · Matroids and Greedy Constraints](../Ch-25-Greedy-Algorithms/16-Matroids-and-Greedy-Constraints) |
-| Greedy Failure Cases | Counterexamples, Coin Change, 0/1 Knapsack | P1 | [Available](../Ch-25-Greedy-Algorithms/README.md#-when-does-greedy-work) · [Planned · Coin Change and Knapsack Counterexamples](../Ch-25-Greedy-Algorithms/17-Coin-Change-and-Knapsack-Counterexamples) |
-| Greedy vs DP | Identifying the correct paradigm | P1 | [Available 1](../Ch-25-Greedy-Algorithms/README.md#-when-does-greedy-work) · [Available 2](../Ch-26-Dynamic-Programming/README.md#-the-5-step-dp-framework) · [Planned · Greedy vs DP Decision Cases](../Ch-25-Greedy-Algorithms/18-Greedy-vs-DP-Decision-Cases) |
+| Advanced Greedy | Matroids, optimization constraints | P3 | Planned |
+| Greedy Failure Cases | Counterexamples, Coin Change, 0/1 Knapsack | P1 | [Available](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#6-when-greedy-fails) |
+| Greedy vs DP | Identifying the correct paradigm | P1 | [Greedy](../Ch-25-Greedy-Algorithms/01-Greedy-Basics/README.md#7-choose-the-right-technique) · [Dynamic programming](../Ch-26-Dynamic-Programming/README.md#-the-5-step-dp-framework) |
 
 ## Phase 15 · Interval Algorithms and Sweep Line
 
