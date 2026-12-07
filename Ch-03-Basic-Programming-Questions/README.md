@@ -2389,6 +2389,9 @@ Now you are ready to start the actual DSA journey:
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Add Two Integers](https://leetcode.com/problems/add-two-integers/) | Functions and arithmetic | N/A | N/A | To Do |
 | Easy | LeetCode | [Fizz Buzz](https://leetcode.com/problems/fizz-buzz/) | Loops and conditionals | N/A | N/A | To Do |
+| Easy | LeetCode | [Counter](https://leetcode.com/problems/counter/) | Functions / closures | [Question](./02-JavaScript-Practice/Counter/question.md) | [Solution](./02-JavaScript-Practice/Counter/Answer.md) | Completed |
+| Easy | Local Review | [Square Star Pattern](./01-Star-Patterns/Square%20Star%20Pattern/Question.md) | Nested loops / filled grid | [Question](./01-Star-Patterns/Square%20Star%20Pattern/Question.md) | [Solution](./01-Star-Patterns/Square%20Star%20Pattern/Approch.md) | Completed |
+| Easy | Local Review | [Hollow Square Star Pattern](./01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Question.md) | Nested loops / boundary cells | [Question](./01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Question.md) | [Solution](./01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Approch.md) | Completed |
 
 
 

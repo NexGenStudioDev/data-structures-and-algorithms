@@ -11,21 +11,22 @@ Ch-06-Arrays/
 ├── 01-Array-Fundamentals/
 ├── 02-Prefix-Sum-and-Difference-Array/
 ├── 03-Two-Pointers-Intro/
-├── 04-Multidimensional Arrays/
+├── 04-Array-Rotation-and-Reversal/  # Planned
+├── 05-Multidimensional Arrays/
 ├── LeetCode/
 │   ├── Two Sum/
 │   ├── Largest in Array/
 │   ├── Remove Element/
-│   ├── Remove Duplicates from Sorted Array/
-│   ├── Longest Common Prefix/
-│   └── Stone Game/
+│   └── Remove Duplicates from Sorted Array/
 ├── README.md
 └── .gitignore
 ```
 
-For matrices, start with the [multidimensional arrays introduction](./04-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md), then read [2D array fundamentals](./04-Multidimensional%20Arrays/2D/README.md) and the [matrix algorithms overview](./04-Multidimensional%20Arrays/README.md).
+For matrices, start with the [multidimensional arrays introduction](./05-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md), then read [2D array fundamentals](./05-Multidimensional%20Arrays/2D/README.md) and the [matrix algorithms overview](./05-Multidimensional%20Arrays/README.md).
 
 ---
+
+For related applications, see [Longest Common Prefix](../Ch-07-Strings/LeetCode/Longest%20Common%20Prefix/Question.md) in strings and [Stone Game](../Ch-36-Game-Theory-and-Computational-Complexity/README.md) in game theory.
 
 ## 🎯 Core Concepts
 
@@ -59,7 +60,7 @@ These costs use common DSA models. State assumptions when they matter, and check
 
 For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](../Abhishek%20tracker.md). LeetCode questions are linked below.
 
-For matrix problems across all three platforms, see the [2D arrays practice roadmap](./04-Multidimensional%20Arrays/2D/README.md#practice-roadmap-for-2d-arrays).
+For matrix problems across all three platforms, see the [2D arrays practice roadmap](./05-Multidimensional%20Arrays/2D/Practice-Roadmap.md).
 
 [Abhishek tracker](../Abhishek%20tracker.md) · [Akanksha tracker](../Akanksha%20tracker.md)
 
@@ -91,7 +92,7 @@ For matrix problems across all three platforms, see the [2D arrays practice road
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | [Solution 1](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch1.md) · [Solution 2](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Rotate Array](https://leetcode.com/problems/rotate-array/) | In-place array rotation | N/A | N/A | To Do |
 | Medium | LeetCode | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Two-dimensional array transformation | N/A | N/A | To Do |
-| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./04-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./04-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
+| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./05-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./05-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
 | Medium | LeetCode | [Game of Life](https://leetcode.com/problems/game-of-life/) | In-place 2D array simulation | N/A | N/A | To Do |
 | Medium | LeetCode | [Rotate Image](https://leetcode.com/problems/rotate-image/) | In-place matrix transpose and reverse | N/A | N/A | To Do |
 | Medium | LeetCode | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Prefix sums / count subarrays | N/A | N/A | To Do |

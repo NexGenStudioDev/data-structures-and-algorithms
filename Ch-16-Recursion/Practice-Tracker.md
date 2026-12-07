@@ -15,6 +15,7 @@ This list is only for problems where recursion is a central part of the task. Tr
 |---|---|---|---|---|---|
 | Easy | [Factorial](https://www.geeksforgeeks.org/problems/factorial5739/1) — GeeksforGeeks | Recursion | [Question](./geeksforgeeks/Factorial/Question.md) | [Solution](./geeksforgeeks/Factorial/Solution.md) | Completed |
 | Easy | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number) — LeetCode | Binary / Tree Recursion | N/A | N/A | To Do |
+| Easy | [Find the K-th Character in String Game I](https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/) — LeetCode | String construction / recursive position tracing | [Question](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/Readme.md) | [Solution 1](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch1.md) · [Solution 2](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch2.md) | Completed |
 | Easy | [First N Fibonacci Numbers](https://www.geeksforgeeks.org/dsa/program-to-print-first-n-fibonacci-numbers) — GeeksforGeeks | Recursion | [Question](./geeksforgeeks/Fibonacci%20Series/Question.md) | [Solution](./geeksforgeeks/Fibonacci%20Series/Solution.md) | Completed |
 | Easy | [Power Using Recursion](https://www.geeksforgeeks.org/problems/power-using-recursion/1) — GeeksforGeeks | Recursion | [Question](./geeksforgeeks/Power%20Using%20Recursion/Question.md) | [Solution](./geeksforgeeks/Power%20Using%20Recursion/Solution.md) | Completed |
 | Easy | [Print 1 to N Without Loops](https://www.geeksforgeeks.org/problems/print-1-to-n-without-using-loops3621/1) — GeeksforGeeks | Recursion | [Question](./geeksforgeeks/1%20to%20n%20Without%20Loop/Question.md) | [Solution](./geeksforgeeks/1%20to%20n%20Without%20Loop/Solution.md) | Completed |
@@ -32,9 +33,8 @@ This list is only for problems where recursion is a central part of the task. Tr
 |---|---|---|---|---|---|
 | Medium | [Josephus Problem](https://www.geeksforgeeks.org/dsa/josephus-problem/) — GeeksforGeeks | Recursion / recurrence relation | N/A | N/A | To Do |
 | Medium | [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar) — LeetCode | State Inversion via Parent Index | N/A | N/A | To Do |
-| Medium | [Pow(x, n)](https://leetcode.com/problems/powx-n/) — LeetCode | Recursion / divide and conquer | N/A | N/A | To Do |
+| Medium | [Pow(x, n)](https://leetcode.com/problems/powx-n/) — LeetCode | Recursion / divide and conquer | [Question](./leetcode/Pow%28x%2C%20n%29/Question.md) | [Solution](./leetcode/Pow%28x%2C%20n%29/doc/Approch1.md) | Completed |
 | Medium | [Raise to Power of Its Own Reverse](https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1) — GeeksforGeeks | Recursion / fast exponentiation | N/A | N/A | To Do |
-
 | Medium | [Different Ways to Add Parentheses](https://leetcode.com/problems/different-ways-to-add-parentheses/) — LeetCode | Divide at each operator / combine recursive results | N/A | N/A | To Do |
 | Medium | [Maximize the Number of Segments](https://www.geeksforgeeks.org/dsa/maximize-the-number-of-segments-of-length-p-q-and-r/) — GeeksforGeeks | Three-way recursion with base cases | N/A | N/A | To Do |
 ## Hard

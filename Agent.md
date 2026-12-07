@@ -9,7 +9,8 @@
 
 ## Handbook and Chapter Documentation
 
-- Use the root README as the navigation entry point. Keep the starting-level guides, chapter links, and personal trackers easy to find.
+- Use the root README as the navigation entry point. Use `Learning-Paths/Curriculum.md` to find the canonical topic folder and related topics. Keep the starting-level guides, chapter links, and personal trackers easy to find.
+- A topic folder with only tracking files such as `.gitkeep` is planned. Update the curriculum entry when learning material is added.
 - Add new learning material to the appropriate chapter and link it from that chapter’s README or practice tracker.
 - Keep problem titles, difficulty, source platform, and subtopics consistent across references.
 - Keep the problem statement and solution easy to find. Use the existing question and solution documents when they are available.
@@ -23,6 +24,8 @@
 - Check that image paths match the exact filename and casing in Git, including paths with spaces.
 
 ## Practice Trackers
+
+- The root practice trackers are `Abhishek tracker.md` and `Akanksha tracker.md`. Their question lists are shared and their personal statuses are independent.
 
 - Use the problem title to link to the original platform. Use the local question and solution columns to link to files in this repository.
 - Reuse the existing row for a problem. If the same problem belongs to more than one topic, link to the same files from each relevant section.

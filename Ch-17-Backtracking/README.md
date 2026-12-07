@@ -62,7 +62,7 @@ For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](.
 | Medium | LeetCode | [Permutations](https://leetcode.com/problems/permutations) | Permutations of Distinct Numbers | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Rat in a Maze](https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1) | Backtracking | N/A | N/A | To Do |
 | Medium | LeetCode | [Subsets II](https://leetcode.com/problems/subsets-ii) | Subsets with Duplicates | N/A | N/A | To Do |
-| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | [Question](../Ch-16-Recursion/leetcode/Subsets/Question.md) | [Solution](../Ch-16-Recursion/leetcode/Subsets/docs/Approch2.md) | Completed |
+| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | [Question](./05-LeetCode-Problems/Subsets/Question.md) | [Solution](./05-LeetCode-Problems/Subsets/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Word Search](https://leetcode.com/problems/word-search) | 2D Grid DFS Backtracking | N/A | N/A | To Do |
 | Hard | LeetCode | [N-Queens](https://leetcode.com/problems/n-queens) | Constraint Satisfaction | N/A | N/A | To Do |
 | Hard | LeetCode | [Sudoku Solver](https://leetcode.com/problems/sudoku-solver) | 9x9 Board Constraint Solving | N/A | N/A | To Do |
