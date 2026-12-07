@@ -9,17 +9,16 @@
 
 ```text
 Ch-10-Two-Pointers-and-Sliding-Window/
-├── 01-Opposite-Direction-Two-Pointers/
-├── 02-Same-Direction-Two-Pointers/
-├── 03-Fixed-Size-Sliding-Window/
-├── 04-Variable-Size-Sliding-Window/
-├── 05-Fast-and-Slow-Pointers/
-├── 06-LeetCode-Problems/
+├── 01_Two Pointers/
+├── 02_Sliding_Window/
+├── 03-LeetCode-Problems/
 ├── README.md
 └── .gitignore
 ```
 
 ---
+
+Use the [Two Pointers lesson](./01_Two%20Pointers/Readme.md) and the [Sliding Window lesson](./02_Sliding_Window/Readme.md). The curriculum indexes the dedicated folders for [pointer variants](../Learning-Paths/Curriculum.md#phase-06--two-pointers) and [window variants](../Learning-Paths/Curriculum.md#phase-07--sliding-window). Before choosing a window invariant, read [when sliding window fails](./02_Sliding_Window/Readme.md#14-when-not-to-use-sliding-window).
 
 ## 🎯 Master Templates
 

@@ -13,12 +13,15 @@ Ch-28-Advanced-Data-Structures/
 ├── 01-Segment-Trees/
 ├── 02-Binary-Indexed-Trees-Fenwick/
 ├── 03-Sparse-Table-RMQ/
-├── 04-LeetCode-Problems/
+├── 04-Skip-Lists-and-Probabilistic-DS/
+├── 05-LeetCode-Problems/
 ├── README.md
 └── .gitignore
 ```
 
 ---
+
+For available lessons and planned structures, see the [advanced data structures curriculum](../Learning-Paths/Curriculum.md#phase-26--advanced-data-structures).
 
 ## 🎯 Range Query Structures Comparison
 

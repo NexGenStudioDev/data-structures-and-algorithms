@@ -17,13 +17,15 @@ Ch-26-Dynamic-Programming/
 ├── 06-DP-on-Trees/
 ├── 07-Partition-DP-MCM/
 ├── 08-Bitmask-DP/
-├── 08-LeetCode-Problems/
 ├── 09-Digit-DP/
+├── 10-LeetCode-Problems/
 ├── README.md
 └── .gitignore
 ```
 
 ---
+
+Find variants and pending material in the [dynamic programming curriculum](../Learning-Paths/Curriculum.md#phase-23--dynamic-programming).
 
 ## 🎯 The 5-Step DP Framework
 1. **Identify the State:** What parameters define a subproblem? (e.g., `dp[i]`, `dp[i][j]`).

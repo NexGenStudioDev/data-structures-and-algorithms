@@ -27,7 +27,7 @@ Ch-16-Recursion/
 │   ├── 1 to n Without Loop/
 │   ├── Print n to 1 Without Loop/
 │   └── Power Using Recursion/
-├── 06-LeetCode-Problems/                         # Curated interview problem collection
+├── leetcode/                                    # Curated interview problem collection
 ├── README.md                                     # Chapter master guide & roadmap (You are here)
 └── .gitignore                                    # Folder git tracking
 ```
@@ -149,7 +149,7 @@ For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](.
 
 For the linked Easy / Medium / Advanced question list and repository-based completion status, see the [Recursion Practice Tracker](./Practice-Tracker.md).
 
-To practice recursive branching, try the [Subsets question](./leetcode/Subsets/Question.md) and its [backtracking walkthrough](./leetcode/Subsets/docs/Approch2.md).
+To practice recursive branching, try the [Subsets question](../Ch-17-Backtracking/05-LeetCode-Problems/Subsets/Question.md) and its [backtracking walkthrough](../Ch-17-Backtracking/05-LeetCode-Problems/Subsets/docs/Approch2.md).
 
 Master recursion progressively from linear basics to advanced branching:
 
@@ -157,13 +157,14 @@ Master recursion progressively from linear basics to advanced branching:
 |---|---|---|---|---|---|---|
 | Easy | GeeksforGeeks | [Factorial](https://www.geeksforgeeks.org/problems/factorial5739/1) | Recursion | [Question](./geeksforgeeks/Factorial/Question.md) | [Solution](./geeksforgeeks/Factorial/Solution.md) | Completed |
 | Easy | LeetCode | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number) | Binary / Tree Recursion | N/A | N/A | To Do |
+| Easy | LeetCode | [Find the K-th Character in String Game I](https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/) | String construction / recursive position tracing | [Question](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/Readme.md) | [Solution 1](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch1.md) · [Solution 2](./leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch2.md) | Completed |
 | Easy | GeeksforGeeks | [First N Fibonacci Numbers](https://www.geeksforgeeks.org/dsa/program-to-print-first-n-fibonacci-numbers) | Recursion | [Question](./geeksforgeeks/Fibonacci%20Series/Question.md) | [Solution](./geeksforgeeks/Fibonacci%20Series/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Power Using Recursion](https://www.geeksforgeeks.org/problems/power-using-recursion/1) | Recursion | [Question](./geeksforgeeks/Power%20Using%20Recursion/Question.md) | [Solution](./geeksforgeeks/Power%20Using%20Recursion/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Print 1 to N Without Loops](https://www.geeksforgeeks.org/problems/print-1-to-n-without-using-loops3621/1) | Recursion | [Question](./geeksforgeeks/1%20to%20n%20Without%20Loop/Question.md) | [Solution](./geeksforgeeks/1%20to%20n%20Without%20Loop/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Print N to 1 Without Loop](https://www.geeksforgeeks.org/problems/print-n-to-1-without-loop/1) | Recursion | [Question](./geeksforgeeks/Print%20n%20to%201%20Without%20Loop/Question.md) | [Solution](./geeksforgeeks/Print%20n%20to%201%20Without%20Loop/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Product of Digits](https://www.geeksforgeeks.org/dsa/program-to-calculate-product-of-digits-of-a-number) | Recursion | [Question](./geeksforgeeks/Product%20of%20Digits/Question.md) | [Solution](./geeksforgeeks/Product%20of%20Digits/Solution.md) | Completed |
-| Easy | LeetCode | [Reverse String](https://leetcode.com/problems/reverse-string/) | Recursive two-pointer string reversal | N/A | N/A | To Do |
-| Easy | TakeUForward | [Sum of First N Numbers](https://takeuforward.org/practice/dsa/sum-of-first-n-numbers) | Recursion basics | N/A | N/A | To Do |
+| Easy | LeetCode | [Reverse String](https://leetcode.com/problems/reverse-string/) | Recursive two-pointer string reversal | [Question](./leetcode/Reverse%20String/Question.md) | [Solution](./leetcode/Reverse%20String/doc/Approch1.md) | Completed |
+| Easy | TakeUForward | [Sum of First N Numbers](https://takeuforward.org/practice/dsa/sum-of-first-n-numbers) | Recursion basics | [Question](./leetcode/Sum%20of%20First%20N%20Numbers/Question.md) | [Solution](./leetcode/Sum%20of%20First%20N%20Numbers/doc/Approch1.md) | Completed |
 | Easy | GeeksforGeeks | [Sum of Digits Using Recursion](https://www.geeksforgeeks.org/dsa/program-for-sum-of-the-digits-of-a-given-number/) | Reduce the number by one digit per call | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Sum of Array Elements Using Recursion](https://www.geeksforgeeks.org/dsa/sum-array-elements-using-recursion/) | Linear recursion / smaller prefix | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Minimum and Maximum Using Recursion](https://www.geeksforgeeks.org/dsa/recursive-programs-to-find-minimum-and-maximum-elements-of-array/) | Recurse over one smaller array prefix | N/A | N/A | To Do |

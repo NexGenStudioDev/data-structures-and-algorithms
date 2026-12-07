@@ -16,7 +16,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---:|---|---:|
 | 01 | Introduction to DSA | 1 |
 | 02 | What is an Algorithm | 1 |
-| 03 | Basic Programming Questions | 2 |
+| 03 | Basic Programming Questions | 5 |
 | 04 | Time Complexity Fast vs Slow | 1 |
 | 05 | Time and Space Complexity & Input Constraints | 1 |
 | 06 | Arrays | 29 |
@@ -29,7 +29,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 13 | Queues | 7 |
 | 14 | Hash Maps & Hash Tables | 5 |
 | 15 | Sets | 6 |
-| 16 | Recursion — The Complete Master Guide | 21 |
+| 16 | Recursion — The Complete Master Guide | 22 |
 | 17 | Backtracking | 11 |
 | 18 | Binary Trees | 20 |
 | 19 | Binary Search Trees (BST) | 8 |
@@ -43,7 +43,8 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 27 | Bit Manipulation | 8 |
 | 28 | Advanced Data Structures | 2 |
 | 29 | DSA Patterns & Interview Roadmap | 0 |
-| 30 | Math & Number Theory for DSA | 7 |
+| 30 | Math & Number Theory for DSA | 6 |
+| 36 | Game Theory and Computational Complexity | 1 |
 
 ## Questions by chapter
 
@@ -69,6 +70,9 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Add Two Integers](https://leetcode.com/problems/add-two-integers) | Functions and arithmetic | N/A | N/A | To Do |
 | Easy | LeetCode | [Fizz Buzz](https://leetcode.com/problems/fizz-buzz) | Loops and conditionals | N/A | N/A | To Do |
+| Easy | LeetCode | [Counter](https://leetcode.com/problems/counter/) | Functions / closures | [Question](./Ch-03-Basic-Programming-Questions/02-JavaScript-Practice/Counter/question.md) | [Solution](./Ch-03-Basic-Programming-Questions/02-JavaScript-Practice/Counter/Answer.md) | Completed |
+| Easy | Local Review | [Square Star Pattern](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Square%20Star%20Pattern/Question.md) | Nested loops / filled grid | [Question](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Square%20Star%20Pattern/Question.md) | [Solution](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Square%20Star%20Pattern/Approch.md) | Completed |
+| Easy | Local Review | [Hollow Square Star Pattern](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Question.md) | Nested loops / boundary cells | [Question](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Question.md) | [Solution](./Ch-03-Basic-Programming-Questions/01-Star-Patterns/Hollow%20Square%20Star%20Pattern/Approch.md) | Completed |
 
 ### Chapter 04 — Time Complexity Fast vs Slow
 #### Easy / Beginner
@@ -107,6 +111,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Merge from the back / two pointers | N/A | N/A | To Do |
 | Easy | LeetCode | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number/) | Track three distinct maxima | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Sum of Array](https://www.geeksforgeeks.org/problems/sum-all-array-elements/1) | Array traversal / running sum | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -118,10 +123,11 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | [Solution 1](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch1.md) · [Solution 2](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Rotate Array](https://leetcode.com/problems/rotate-array/) | In-place array rotation | N/A | N/A | To Do |
 | Medium | LeetCode | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Two-dimensional array transformation | N/A | N/A | To Do |
-| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
+| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./Ch-06-Arrays/05-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./Ch-06-Arrays/05-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
 | Medium | LeetCode | [Game of Life](https://leetcode.com/problems/game-of-life/) | In-place 2D array simulation | N/A | N/A | To Do |
 | Medium | LeetCode | [Rotate Image](https://leetcode.com/problems/rotate-image/) | In-place matrix transpose and reverse | N/A | N/A | To Do |
 | Medium | LeetCode | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Prefix sums / count subarrays | N/A | N/A | To Do |
+
 ### Chapter 07 — Strings
 #### Easy / Beginner
 
@@ -131,10 +137,11 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) | String search / substring matching | [Question](./Ch-07-Strings/LeetCode/Find%20the%20Index%20of%20the%20First%20Occurrence%20in%20a%20String/Question.md) | [Solution](./Ch-07-Strings/LeetCode/Find%20the%20Index%20of%20the%20First%20Occurrence%20in%20a%20String/Solution.md) | Completed |
 | Easy | LeetCode | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings) | Bi-directional Hash Map | [Question](./Ch-07-Strings/LeetCode/Isomorphic%20Strings/Question.md) | [Solution](./Ch-07-Strings/LeetCode/Isomorphic%20Strings/Answer.md) | Completed |
 | Easy | LeetCode | [Length of Last Word](https://leetcode.com/problems/length-of-last-word) | Reverse Traversal | [Question](./Ch-07-Strings/LeetCode/Length%20of%20Last%20Word/Question.md) | [Solution](./Ch-07-Strings/LeetCode/Length%20of%20Last%20Word/Answer.md) | Completed |
-| Easy | LeetCode | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix) | String array scanning / horizontal and vertical comparison | [Question](Ch-06-Arrays/LeetCode/Longest%20Common%20Prefix/Question.md) | [Solution](Ch-06-Arrays/LeetCode/Longest%20Common%20Prefix/Answer.md) | Completed |
+| Easy | LeetCode | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix) | String array scanning / horizontal and vertical comparison | [Question](./Ch-07-Strings/LeetCode/Longest%20Common%20Prefix/Question.md) | [Solution](./Ch-07-Strings/LeetCode/Longest%20Common%20Prefix/Answer.md) | Completed |
 | Easy | LeetCode | [Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) | String traversal / per-word reversal | [Question](./Ch-07-Strings/LeetCode/Reverse%20Words%20in%20a%20String%20III/Question.md) | [Solution](./Ch-07-Strings/LeetCode/Reverse%20Words%20in%20a%20String%20III/Answer.md) | Completed |
 | Easy | LeetCode | [Roman to Integer](https://leetcode.com/problems/roman-to-integer) | Left-to-Right Scan with Lookahead | [Question](./Ch-07-Strings/LeetCode/Roman%20to%20Integer/question.md) | [Solution](./Ch-07-Strings/LeetCode/Roman%20to%20Integer/Answer.md) | Completed |
 | Easy | LeetCode | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome) | Two Pointers | [Question](./Ch-07-Strings/LeetCode/Valid%20Palindrome/question.md) | [Solution](./Ch-07-Strings/LeetCode/Valid%20Palindrome/Answer.md) | Completed |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -153,6 +160,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Search Insert Position](https://leetcode.com/problems/search-insert-position) | Lower Bound | N/A | N/A | To Do |
 | Easy | LeetCode | [Sqrt(x)](https://leetcode.com/problems/sqrtx/) | Binary search / integer square root | [Question](./Ch-08-Searching-Algorithms/02-Binary-Search/LeetCode/Sqrt%28x%29/Question.md) | [Solution](./Ch-08-Searching-Algorithms/02-Binary-Search/LeetCode/Sqrt%28x%29/Approch1.md) | Completed |
 | Easy | LeetCode | [Valid Perfect Square](https://leetcode.com/problems/valid-perfect-square/) | Binary Search / numeric range | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -168,12 +176,14 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix) | Flattened Matrix Binary Search | N/A | N/A | To Do |
 | Medium | LeetCode | [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) | Binary Search / rotated array with duplicates | N/A | N/A | To Do |
 | Medium | LeetCode | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array) | Modified Binary Search | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Hard | LeetCode | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays) | Advanced Binary Search Partition | N/A | N/A | To Do |
 | Hard | LeetCode | [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) | Binary Search on Answer | N/A | N/A | To Do |
+
 ### Chapter 09 — Sorting Algorithms
 #### Easy / Beginner
 
@@ -200,16 +210,16 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | GeeksforGeeks | [Merge Two Sorted Arrays Without Extra Space](https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1) | Sorting Algorithms | N/A | N/A | To Do |
 | Medium | LeetCode | [Pancake Sorting](https://leetcode.com/problems/pancake-sorting/) | Selection-based sorting | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Quick Sort](https://www.geeksforgeeks.org/problems/quick-sort/1) | Quick Sort / partitioning | N/A | N/A | To Do |
-
 | Medium | LeetCode | [Sort an Array](https://leetcode.com/problems/sort-an-array) | Merge Sort / Quick Sort | N/A | N/A | To Do |
 | Medium | LeetCode | [Sort Colors](https://leetcode.com/problems/sort-colors) | Dutch National Flag 3-Way Partition | N/A | N/A | To Do |
 
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
-|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | Hard | LeetCode | [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Merge-sort counting | N/A | N/A | To Do |
 | Hard | LeetCode | [First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | In-place index placement / cyclic sort | N/A | N/A | To Do |
+
 ### Chapter 10 — Two Pointers & Sliding Window
 #### Easy / Beginner
 
@@ -220,6 +230,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i) | Fixed Sliding Window | N/A | N/A | To Do |
 | Easy | LeetCode | [Move Zeroes](https://leetcode.com/problems/move-zeroes/) | Two Pointers / in-place compaction | N/A | N/A | To Do |
 | Easy | LeetCode | [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) | Two Pointers / opposite ends | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -238,12 +249,14 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Sliding Window / fixed-size frequency counts | N/A | N/A | To Do |
 | Medium | LeetCode | [Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) | Two Pointers / in-place compaction | N/A | N/A | To Do |
 | Medium | LeetCode | [Two Sum II (Sorted)](https://leetcode.com/problems/two-sum-ii-sorted) | Opposite Direction | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Hard | LeetCode | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring) | Variable Sliding Window + Map | N/A | N/A | To Do |
 | Hard | LeetCode | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water) | Two Pointers Left/Right Max | N/A | N/A | To Do |
+
 ### Chapter 11 — Linked Lists
 #### Easy / Beginner
 
@@ -268,6 +281,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/) | Singly Linked List / remove matching nodes | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Check If Circular Linked List](https://www.geeksforgeeks.org/problems/circular-linked-list/1) | Circular Linked List / verify the closing link | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Insertion in a Doubly Linked List](https://www.geeksforgeeks.org/problems/insert-a-node-in-doubly-linked-list/1) | Doubly Linked List / update next and prev | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -283,16 +297,18 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) | Singly Linked List / digit-wise addition and carry | N/A | N/A | To Do |
 | Medium | LeetCode | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Singly Linked List / deep copy with random links | N/A | N/A | To Do |
 | Medium | LeetCode | [Flatten a Multilevel Doubly Linked List](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) | Doubly Linked List / splice child lists | N/A | N/A | To Do |
-| Medium | LeetCode | [Reorder List](https://leetcode.com/problems/reorder-list/) | Singly linked list / stack and recursion | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Reorder%20List/Question.md) | [Stack solution](./Ch-12-Stacks/06-LeetCode-Questions/Reorder%20List/doc/Approc1.md) · [Recursive solution](./Ch-12-Stacks/06-LeetCode-Questions/Reorder%20List/doc/Approch2.md) | Completed |
+| Medium | LeetCode | [Reorder List](https://leetcode.com/problems/reorder-list/) | Singly linked list / stack and recursion | [Question](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Reorder%20List/Question.md) | [Stack solution](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Reorder%20List/doc/Approc1.md) · [Recursive solution](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Reorder%20List/doc/Approch2.md) | Completed |
 | Medium | LeetCode | [Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/) | Singly Linked List / delete with only a node reference | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Reverse a Circular Linked List](https://www.geeksforgeeks.org/problems/reverse-the-circular-linked-list/1) | Circular Linked List / reverse next links | N/A | N/A | To Do |
 | Medium | TakeUForward | [Rotate a LL](https://takeuforward.org/practice/dsa/rotate-a-ll) | Singly Linked List / rotate by k positions | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Hard | LeetCode | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists) | Singly Linked List / merge k sorted lists | [Question](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Merge%20k%20Sorted%20Lists/Question.md) | [Solution](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Merge%20k%20Sorted%20Lists/Solution/Approch1.md) · [Solution](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Merge%20k%20Sorted%20Lists/Solution/Approch2.md) · [Solution](./Ch-11-Linked-Lists/02-Singly-Linked-List/LeetCode/Merge%20k%20Sorted%20Lists/Solution/Approch3.md) | Completed |
 | Hard | LeetCode | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Singly Linked List / grouped reversal | N/A | N/A | To Do |
+
 ### Chapter 12 — Stacks
 #### Easy / Beginner
 
@@ -305,6 +321,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i) | Monotonic Stack + Map | [Question](./Ch-12-Stacks/06-LeetCode-Questions/next-greater-element-i/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/next-greater-element-i/docs/Solution.md) | Completed |
 | Easy | LeetCode | [Remove Adjacent Duplicates](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string) | Character Elimination | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Remove%20All%20Adjacent%20Duplicates%20In%20String/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Remove%20All%20Adjacent%20Duplicates%20In%20String/Solution/Approch%201/Approch1.Solution.md) | Completed |
 | Easy | LeetCode | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses) | Bracket Matching | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -312,7 +329,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures) | Monotonic Stack | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Daily%20Temperatures/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Daily%20Temperatures/docs/Approch1.Solution.md) · [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Daily%20Temperatures/docs/Approch2.Solution.md) | Completed |
 | Medium | LeetCode | [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator) | Lazy Iterator Stack | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/docs/Approch1.solution.md) | Completed |
 | Medium | GeeksforGeeks | [Implement Stack Using Array](https://www.geeksforgeeks.org/problems/implement-stack-using-array/1) | Stacks | N/A | N/A | To Do |
-| Medium | LeetCode | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) | Stack implementation using queues | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch1.Solution.md) | Completed |
+| Medium | LeetCode | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) | Stack implementation using queues | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/Question.md) | [Solution 1](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch1.Solution.md) · [Solution 2](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch2.Solution.md) | Completed |
 | Medium | LeetCode | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack design / minimum tracking | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Min%20Stack/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Min%20Stack/docs/Approch1.Solution.md) | Completed |
 | Medium | TakeUForward | [Next Greater Element II](https://takeuforward.org/practice/dsa/next-greater-element---2) | Stacks | N/A | N/A | To Do |
 | Medium | LeetCode | [Simplify Path](https://leetcode.com/problems/simplify-path) | Path Token Stack | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Simplify%20Path/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Simplify%20Path/docs/Approch1.Solution.md) | Completed |
@@ -331,13 +348,14 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | TakeUForward | [Implement Queue Using Arrays](https://takeuforward.org/practice/dsa/implement-queue-using-arrays) | Queues | N/A | N/A | To Do |
 | Easy | LeetCode | [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls) | Sliding Window Queue | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Queue Using Linked List](https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/0) | Queues | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Medium | LeetCode | [Design Circular Deque](https://leetcode.com/problems/design-circular-deque) | Double-ended Ring Buffer | N/A | N/A | To Do |
 | Medium | LeetCode | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | Circular queue design | [Question](./Ch-13-Queues/02-Circular-Queue/leetCode-question/Design%20Circular%20Queue/question.md) | [Solution](./Ch-13-Queues/02-Circular-Queue/leetCode-question/Design%20Circular%20Queue/Solution/Approch1.md) | Completed |
-| Medium | LeetCode | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Queue implementation using stacks | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Queue%20using%20Stacks/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Queue%20using%20Stacks/docs/Approch1.Solution.md) | Completed |
+| Medium | LeetCode | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Queue implementation using stacks | [Question](./Ch-13-Queues/01-Standard-Queue/LeetCode/Implement%20Queue%20using%20Stacks/Question.md) | [Solution](./Ch-13-Queues/01-Standard-Queue/LeetCode/Implement%20Queue%20using%20Stacks/docs/Approch1.Solution.md) | Completed |
 
 #### Hard / Advanced
 
@@ -351,6 +369,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Valid Anagram](https://leetcode.com/problems/valid-anagram) | Frequency Array / Map | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -369,6 +388,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Happy Number](https://leetcode.com/problems/happy-number) | Cycle Detection via Visited Set | N/A | N/A | To Do |
 | Easy | LeetCode | [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays) | Set Intersection | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Union of Arrays with Duplicates](https://www.geeksforgeeks.org/problems/union-of-two-arrays3538/1) | Sets | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -384,6 +404,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | GeeksforGeeks | [Factorial](https://www.geeksforgeeks.org/problems/factorial5739/1) | Recursion | [Question](./Ch-16-Recursion/geeksforgeeks/Factorial/Question.md) | [Solution](./Ch-16-Recursion/geeksforgeeks/Factorial/Solution.md) | Completed |
 | Easy | LeetCode | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number) | Binary / Tree Recursion | N/A | N/A | To Do |
 | Easy | LeetCode | [Finding 3-Digit Even Numbers](https://leetcode.com/problems/finding-3-digit-even-numbers/) | Enumerate digit combinations / distinct indices | [Question](./Ch-16-Recursion/leetcode/Finding%203-Digit%20Even%20Numbers/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Finding%203-Digit%20Even%20Numbers/docs/Approch1.md) | Completed |
+| Easy | LeetCode | [Find the K-th Character in String Game I](https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/) | String construction / recursive position tracing | [Question](./Ch-16-Recursion/leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/Readme.md) | [Solution 1](./Ch-16-Recursion/leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch1.md) · [Solution 2](./Ch-16-Recursion/leetcode/Find%20the%20K-th%20Character%20in%20String%20Game%20I/docs/Approch2.md) | Completed |
 | Easy | GeeksforGeeks | [First N Fibonacci Numbers](https://www.geeksforgeeks.org/dsa/program-to-print-first-n-fibonacci-numbers) | Recursion | [Question](./Ch-16-Recursion/geeksforgeeks/Fibonacci%20Series/Question.md) | [Solution](./Ch-16-Recursion/geeksforgeeks/Fibonacci%20Series/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Power Using Recursion](https://www.geeksforgeeks.org/problems/power-using-recursion/1) | Recursion | [Question](./Ch-16-Recursion/geeksforgeeks/Power%20Using%20Recursion/Question.md) | [Solution](./Ch-16-Recursion/geeksforgeeks/Power%20Using%20Recursion/Solution.md) | Completed |
 | Easy | GeeksforGeeks | [Print 1 to N Without Loops](https://www.geeksforgeeks.org/problems/print-1-to-n-without-using-loops3621/1) | Recursion | [Question](./Ch-16-Recursion/geeksforgeeks/1%20to%20n%20Without%20Loop/Question.md) | [Solution](./Ch-16-Recursion/geeksforgeeks/1%20to%20n%20Without%20Loop/Solution.md) | Completed |
@@ -395,16 +416,18 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | GeeksforGeeks | [Sum of Array Elements Using Recursion](https://www.geeksforgeeks.org/dsa/sum-array-elements-using-recursion/) | Linear recursion / smaller prefix | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Minimum and Maximum Using Recursion](https://www.geeksforgeeks.org/dsa/recursive-programs-to-find-minimum-and-maximum-elements-of-array/) | Recurse over one smaller array prefix | N/A | N/A | To Do |
 | Easy | GeeksforGeeks | [Mean of Array Using Recursion](https://www.geeksforgeeks.org/dsa/mean-of-array-using-recursion/) | Build the mean from the previous prefix | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Medium | GeeksforGeeks | [Josephus Problem](https://www.geeksforgeeks.org/dsa/josephus-problem/) | Recursion / recurrence relation | N/A | N/A | To Do |
 | Medium | LeetCode | [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar) | State Inversion via Parent Index | N/A | N/A | To Do |
-| Medium | LeetCode | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Recursion / divide and conquer | N/A | N/A | To Do |
+| Medium | LeetCode | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Recursion / divide and conquer | [Question](./Ch-16-Recursion/leetcode/Pow%28x%2C%20n%29/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Pow%28x%2C%20n%29/doc/Approch1.md) | Completed |
 | Medium | GeeksforGeeks | [Raise to Power of Its Own Reverse](https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1) | Recursion / fast exponentiation | N/A | N/A | To Do |
 | Medium | LeetCode | [Different Ways to Add Parentheses](https://leetcode.com/problems/different-ways-to-add-parentheses/) | Divide at each operator / combine recursive results | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Maximize the Number of Segments](https://www.geeksforgeeks.org/dsa/maximize-the-number-of-segments-of-length-p-q-and-r/) | Three-way recursion with base cases | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -423,8 +446,9 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Permutations](https://leetcode.com/problems/permutations) | Permutations of Distinct Numbers | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Rat in a Maze](https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1) | Backtracking | N/A | N/A | To Do |
 | Medium | LeetCode | [Subsets II](https://leetcode.com/problems/subsets-ii) | Subsets with Duplicates | N/A | N/A | To Do |
-| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | [Question](./Ch-16-Recursion/leetcode/Subsets/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Subsets/docs/Approch2.md) | Completed |
+| Medium | LeetCode | [Subsets](https://leetcode.com/problems/subsets) | Power Set / Combinations | [Question](./Ch-17-Backtracking/05-LeetCode-Problems/Subsets/Question.md) | [Solution](./Ch-17-Backtracking/05-LeetCode-Problems/Subsets/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Word Search](https://leetcode.com/problems/word-search) | 2D Grid DFS Backtracking | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -447,6 +471,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Path Sum](https://leetcode.com/problems/path-sum/) | Tree DFS / root-to-leaf path | N/A | N/A | To Do |
 | Easy | LeetCode | [Same Tree](https://leetcode.com/problems/same-tree/) | Recursive tree comparison | [Question](./Ch-18-Trees/05-LeetCode-Questions/Same%20Tree/Question.md) | [Solution](./Ch-18-Trees/05-LeetCode-Questions/Same%20Tree/Solution.md) | Completed |
 | Easy | LeetCode | [Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) | Tree DFS / mirror comparison | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -459,12 +484,14 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | Tree construction / preorder and inorder | N/A | N/A | To Do |
 | Medium | LeetCode | [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | Tree transformation / preorder order | N/A | N/A | To Do |
 | Medium | LeetCode | [Lowest Common Ancestor](https://leetcode.com/problems/lowest-common-ancestor) | Postorder Discovery | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Hard | LeetCode | [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum) | Subtree Contributions | N/A | N/A | To Do |
 | Hard | LeetCode | [Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) | Tree traversal / row and column ordering | N/A | N/A | To Do |
+
 ### Chapter 19 — Binary Search Trees (BST)
 #### Easy / Beginner
 
@@ -472,6 +499,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Convert Sorted Array to BST](https://leetcode.com/problems/convert-sorted-array-to-bst) | Divide & Conquer Midpoint | N/A | N/A | To Do |
 | Easy | LeetCode | [Search in a BST](https://leetcode.com/problems/search-in-a-bst) | Binary Search Property | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -494,6 +522,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | TakeUForward | [Kth Smallest Element in an Array](https://takeuforward.org/practice/dsa/kth-smallest-element-in-an-array) | Heaps & Priority Queues | N/A | N/A | To Do |
 | Medium | LeetCode | [Task Scheduler](https://leetcode.com/problems/task-scheduler) | Max-Heap + Cooldown Queue | N/A | N/A | To Do |
 | Medium | LeetCode | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements) | Frequency Map + Min-Heap | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -509,6 +538,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree) | Standard Insert, Search, StartsWith | N/A | N/A | To Do |
 | Medium | LeetCode | [Maximum XOR of Two Numbers](https://leetcode.com/problems/maximum-xor-of-two-numbers) | Binary Bitwise Trie | N/A | N/A | To Do |
 | Medium | LeetCode | [Replace Words](https://leetcode.com/problems/replace-words) | Shortest Root Replacement | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -522,6 +552,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---|---|---|---|---|---|---|
 | Easy | GeeksforGeeks | [BFS of Graph](https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1) | Graphs (Basics & Traversal) | N/A | N/A | To Do |
 | Easy | LeetCode | [Flood Fill](https://leetcode.com/problems/flood-fill) | DFS / BFS Color Spread | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -543,6 +574,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points) | Prim's / Kruskal's MST | N/A | N/A | To Do |
 | Medium | LeetCode | [Network Delay Time](https://leetcode.com/problems/network-delay-time) | Dijkstra's Algorithm | N/A | N/A | To Do |
 | Medium | GeeksforGeeks | [Topological Sorting](https://www.geeksforgeeks.org/dsa/topological-sorting) | Advanced Graph Algorithms | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -555,6 +587,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Easy | GeeksforGeeks | [Disjoint Set (Union-Find)](https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1) | Disjoint Set Union (DSU / Union-Find) | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -575,6 +608,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Jump Game](https://leetcode.com/problems/jump-game) | Reachability Frontier | N/A | N/A | To Do |
 | Medium | LeetCode | [Minimum Arrows to Burst Balloons](https://leetcode.com/problems/minimum-arrows-to-burst-balloons) | Interval Intersection | N/A | N/A | To Do |
 | Medium | LeetCode | [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals) | Sort by End Time | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -587,6 +621,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Easy | LeetCode | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs) | 1D DP (Fibonacci) | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -616,6 +651,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Counting Bits](https://leetcode.com/problems/counting-bits) | DP + Lowest Bit | N/A | N/A | To Do |
 | Easy | LeetCode | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits) | Brian Kernighan Loop | N/A | N/A | To Do |
 | Easy | LeetCode | [Single Number](https://leetcode.com/problems/single-number) | XOR Cancellation | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -631,6 +667,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Medium | LeetCode | [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable) | Segment Tree / Fenwick Tree | N/A | N/A | To Do |
+
 #### Hard / Advanced
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
@@ -648,14 +685,22 @@ This chapter is the study-plan index. Its practice items stay in their topic cha
 | Easy | TakeUForward | [GCD of Two Numbers](https://takeuforward.org/practice/dsa/gcd-of-two-numbers) | Math & Number Theory for DSA | N/A | N/A | To Do |
 | Easy | LeetCode | [Greatest Common Divisor of Strings](https://leetcode.com/problems/greatest-common-divisor-of-strings) | Euclidean GCD | N/A | N/A | To Do |
 | Easy | LeetCode | [Nim Game](https://leetcode.com/problems/nim-game) | Game Theory / Modulo 4 | N/A | N/A | To Do |
+
 #### Medium / Intermediate
 
 | Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
 |---|---|---|---|---|---|---|
 | Medium | LeetCode | [Count Primes](https://leetcode.com/problems/count-primes) | Sieve of Eratosthenes | N/A | N/A | To Do |
-| Medium | LeetCode | [Stone Game](https://leetcode.com/problems/stone-game) | Minimax / Game Theory DP | [Question](./Ch-06-Arrays/LeetCode/Stone%20Game/Question.md) | [Solution](./Ch-06-Arrays/LeetCode/Stone%20Game/Solution/Approch1/Approch1.md) | Completed |
 | Medium | LeetCode | [Super Pow](https://leetcode.com/problems/super-pow) | Euler's Totient / Modular Exponentiation | N/A | N/A | To Do |
 | Medium | LeetCode | [Unique Binary Search Trees](https://leetcode.com/problems/unique-binary-search-trees) | Catalan Numbers / DP | N/A | N/A | To Do |
+
+### Chapter 36 — Game Theory and Computational Complexity
+
+#### Medium / Intermediate
+
+| Difficulty | Platform | Question | Subtopic | Local question | Local answer / solution | Status |
+|---|---|---|---|---|---|---|
+| Medium | LeetCode | [Stone Game](https://leetcode.com/problems/stone-game) | Game theory / index parity | [Question](./Ch-36-Game-Theory-and-Computational-Complexity/01-Game-Theory/LeetCode/Stone%20Game/Question.md) | [Solution](./Ch-36-Game-Theory-and-Computational-Complexity/01-Game-Theory/LeetCode/Stone%20Game/Solution/Approch1/Approch1.md) | Completed |
 
 ## Source and profile links
 

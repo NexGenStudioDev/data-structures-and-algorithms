@@ -1,6 +1,6 @@
 # Learning Paths
 
-[Zero to Monster](./Zero-to-Monster.md) is the full study, exam, and interview roadmap. Use these guides to move through the existing chapter folders at a pace and level that fits your background. The numbered `Ch-XX-*` folders remain the source of chapter content; this folder provides navigation and checkpoints without moving or renaming existing material.
+[Zero to Monster](./Zero-to-Monster.md) is the full study, exam, and interview roadmap. Use these guides to move through the existing chapter folders at a pace and level that fits your background. The numbered `Ch-XX-*` folders hold the learning material. The [Zero to Master curriculum](./Curriculum.md) lists individual topics, prerequisites, and planned work, including Chapters 31–36.
 
 | Path | Start here | Goal |
 |---|---|---|
