@@ -33,6 +33,7 @@ This list is only for problems where recursion is a central part of the task. Tr
 |---|---|---|---|---|---|
 | Medium | [Josephus Problem](https://www.geeksforgeeks.org/dsa/josephus-problem/) — GeeksforGeeks | Recursion / recurrence relation | N/A | N/A | To Do |
 | Medium | [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar) — LeetCode | State Inversion via Parent Index | N/A | N/A | To Do |
+| Medium | [Lexicographical Numbers](https://leetcode.com/problems/lexicographical-numbers/) — LeetCode | DFS over decimal prefixes | [Question](./leetcode/Lexicographical%20Numbers/Question.md) | [Solution](./leetcode/Lexicographical%20Numbers/doc/Approch1.md) | Completed |
 | Medium | [Pow(x, n)](https://leetcode.com/problems/powx-n/) — LeetCode | Recursion / divide and conquer | [Question](./leetcode/Pow%28x%2C%20n%29/Question.md) | [Solution](./leetcode/Pow%28x%2C%20n%29/doc/Approch1.md) | Completed |
 | Medium | [Raise to Power of Its Own Reverse](https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1) — GeeksforGeeks | Recursion / fast exponentiation | N/A | N/A | To Do |
 | Medium | [Different Ways to Add Parentheses](https://leetcode.com/problems/different-ways-to-add-parentheses/) — LeetCode | Divide at each operator / combine recursive results | N/A | N/A | To Do |

@@ -26,3 +26,12 @@ For a separate result matrix, rectangular inputs, and non-quarter-turn angles, s
 Query any submatrix sum in $O(1)$ time:
 $$\text{prefix}[r][c] = \text{mat}[r-1][c-1] + \text{prefix}[r-1][c] + \text{prefix}[r][c-1] - \text{prefix}[r-1][c-1]$$
 $$\text{Sum}(r_1, c_1, r_2, c_2) = \text{prefix}[r_2+1][c_2+1] - \text{prefix}[r_1][c_2+1] - \text{prefix}[r_2+1][c_1] + \text{prefix}[r_1][c_1]$$
+
+## Practice with jagged arrays
+
+In Pascal’s Triangle, each row is one element longer than the previous row. Build rows from their neighbors to practice indexing a two-dimensional array whose rows have different lengths.
+
+| Problem | Goal | Local question | Local solution |
+|---|---|---|---|
+| Pascal's Triangle | Return the first `numRows` rows. | [Question](./2D%20Rotate/leetcode/Pascal%27s%20Triangle/Questions.md) | [Solution](./2D%20Rotate/leetcode/Pascal%27s%20Triangle/doc/Approch1.md) |
+| Pascal's Triangle II | Return the row at zero-based index `rowIndex`. | [Question](./2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/Question.md) | [Solution](./2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/doc/Approch1.md) |
