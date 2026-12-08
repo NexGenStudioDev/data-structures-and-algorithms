@@ -8,7 +8,7 @@ Use a zero-prefixed array: `prefix[0] = 0` and `prefix[i + 1] = prefix[i] + valu
 
 ### Prefix sum practice
 
-- [2256. Minimum Average Difference](./Prefix%20Sum/Running%20Prefix%20Sum/2256.%20Minimum%20Average%20Difference/README.md) uses a running prefix sum to evaluate consecutive split points.
+- [2256. Minimum Average Difference](./Prefix%20Sum/leetcode/Running%20Prefix%20Sum/2256.%20Minimum%20Average%20Difference/README.md) uses a running prefix sum to evaluate consecutive split points.
 
 ## Difference array
 
