@@ -19,7 +19,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 03 | Basic Programming Questions | 5 |
 | 04 | Time Complexity Fast vs Slow | 1 |
 | 05 | Time and Space Complexity & Input Constraints | 1 |
-| 06 | Arrays | 29 |
+| 06 | Arrays | 30 |
 | 07 | Strings | 9 |
 | 08 | Searching Algorithms | 20 |
 | 09 | Sorting Algorithms | 20 |
@@ -97,7 +97,8 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | Array traversal / prefix sum | [Question](./Ch-06-Arrays/LeetCode/Find%20Pivot%20Index/Question.md) | N/A | To Do |
 | Easy | TakeUForward | [Largest Element](https://takeuforward.org/practice/dsa/largest-element?category=fundamentals&source=strivers-a2z-dsa-sheet) | Arrays | [Question](./Ch-06-Arrays/LeetCode/Largest%20in%20Array/Question.md) | N/A | To Do |
 | Easy | LeetCode | [Maximum Product of Two Elements in an Array](https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/) | Single-pass array scan | N/A | N/A | To Do |
-| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | N/A | N/A | To Do |
+| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | [Question](./Ch-06-Arrays/LeetCode/Pascal%27s%20Triangle/Question.md) | N/A | To Do |
+| Easy | LeetCode | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/) | Single-row construction | [Question](./Ch-06-Arrays/LeetCode/Pascal%27s%20Triangle%20II/Question.md) | N/A | To Do |
 | Easy | LeetCode | [Plus One](https://leetcode.com/problems/plus-one/) | Array traversal / carry handling | N/A | N/A | To Do |
 | Easy | LeetCode | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | Prefix sums | N/A | N/A | To Do |
 | Easy | LeetCode | [Remove Duplicates](https://leetcode.com/problems/remove-duplicates-from-sorted-array) | Two Pointers (Fast/Slow) | [Question](./Ch-06-Arrays/LeetCode/Remove%20Duplicates%20from%20Sorted%20Array/question.md) | N/A | To Do |
