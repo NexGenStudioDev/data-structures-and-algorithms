@@ -19,7 +19,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 03 | Basic Programming Questions | 5 |
 | 04 | Time Complexity Fast vs Slow | 1 |
 | 05 | Time and Space Complexity & Input Constraints | 1 |
-| 06 | Arrays | 30 |
+| 06 | Arrays | 31 |
 | 07 | Strings | 9 |
 | 08 | Searching Algorithms | 20 |
 | 09 | Sorting Algorithms | 20 |
@@ -119,6 +119,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---|---|---|---|---|---|---|
 | Medium | LeetCode | [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | Array scan / running products | N/A | N/A | To Do |
 | Medium | LeetCode | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray) | Kadane's Algorithm | N/A | N/A | To Do |
+| Medium | LeetCode | [Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/) | Running prefix sum | [Question](./Ch-06-Arrays/02-Prefix-Sum-and-Difference-Array/Prefix%20Sum/Running%20Prefix%20Sum/2256.%20Minimum%20Average%20Difference/README.md) | N/A | To Do |
 | Medium | LeetCode | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Array scan / circular Kadane pattern | N/A | N/A | To Do |
 | Medium | LeetCode | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self) | Prefix & Suffix Products | N/A | N/A | To Do |
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | N/A | To Do |
