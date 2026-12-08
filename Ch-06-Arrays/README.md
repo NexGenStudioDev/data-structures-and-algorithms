@@ -11,8 +11,14 @@ Ch-06-Arrays/
 ├── 01-Array-Fundamentals/
 ├── 02-Prefix-Sum-and-Difference-Array/
 ├── 03-Two-Pointers-Intro/
-├── 04-Array-Rotation-and-Reversal/  # Planned
-├── 05-Multidimensional Arrays/
+├── 04-Multidimensional Arrays/
+├── 05-Subarray-Enumeration/  # Planned
+├── 06-Subsequence-Counting-and-Optimization/  # Planned
+├── 07-Diagonal-Traversal/  # Planned
+├── 08-Matrix-Multiplication/  # Planned
+├── 09-Minimum-and-Circular-Kadane/  # Planned
+├── 10-Suffix-Techniques/  # Planned
+├── 11-Prefix-and-Suffix-Products/  # Planned
 ├── LeetCode/
 │   ├── Two Sum/
 │   ├── Largest in Array/
@@ -22,7 +28,7 @@ Ch-06-Arrays/
 └── .gitignore
 ```
 
-For matrices, start with the [multidimensional arrays introduction](./05-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md), then read [2D array fundamentals](./05-Multidimensional%20Arrays/2D/README.md) and the [matrix algorithms overview](./05-Multidimensional%20Arrays/README.md).
+For matrices, start with the [multidimensional arrays introduction](./04-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md), then read [2D array fundamentals](./04-Multidimensional%20Arrays/2D/README.md) and the [matrix algorithms overview](./04-Multidimensional%20Arrays/README.md).
 
 ---
 
@@ -60,7 +66,7 @@ These costs use common DSA models. State assumptions when they matter, and check
 
 For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](../Abhishek%20tracker.md). LeetCode questions are linked below.
 
-For matrix problems across all three platforms, see the [2D arrays practice roadmap](./05-Multidimensional%20Arrays/2D/Practice-Roadmap.md).
+For matrix problems across all three platforms, see the [2D arrays practice roadmap](./04-Multidimensional%20Arrays/2D/Practice-Roadmap.md).
 
 [Abhishek tracker](../Abhishek%20tracker.md) · [Akanksha tracker](../Akanksha%20tracker.md)
 
@@ -71,8 +77,8 @@ For matrix problems across all three platforms, see the [2D arrays practice road
 | Easy | LeetCode | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | Array traversal / prefix sum | [Question](./LeetCode/Find%20Pivot%20Index/Question.md) | [Solution](./LeetCode/Find%20Pivot%20Index/doc/Approch1.md) | Completed |
 | Easy | TakeUForward | [Largest Element](https://takeuforward.org/practice/dsa/largest-element?category=fundamentals&source=strivers-a2z-dsa-sheet) | Arrays | [Question](./LeetCode/Largest%20in%20Array/Question.md) | [Solution](./LeetCode/Largest%20in%20Array/Answer.md) | Completed |
 | Easy | LeetCode | [Maximum Product of Two Elements in an Array](https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/) | Single-pass array scan | N/A | N/A | To Do |
-| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | [Question](./LeetCode/Pascal%27s%20Triangle/Question.md) | N/A | To Do |
-| Easy | LeetCode | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/) | Single-row construction | [Question](./LeetCode/Pascal%27s%20Triangle%20II/Question.md) | N/A | To Do |
+| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | [Question](./04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/Questions.md) | [Solution](./04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/doc/Approch1.md) | Completed |
+| Easy | LeetCode | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/) | Single-row construction | [Question](./04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/Question.md) | [Solution](./04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/doc/Approch1.md) | Completed |
 | Easy | LeetCode | [Plus One](https://leetcode.com/problems/plus-one/) | Array traversal / carry handling | N/A | N/A | To Do |
 | Easy | LeetCode | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | Prefix sums | N/A | N/A | To Do |
 | Easy | LeetCode | [Remove Duplicates](https://leetcode.com/problems/remove-duplicates-from-sorted-array) | Two Pointers (Fast/Slow) | [Question](./LeetCode/Remove%20Duplicates%20from%20Sorted%20Array/question.md) | [Solution](./LeetCode/Remove%20Duplicates%20from%20Sorted%20Array/answer.md) | Completed |
@@ -93,7 +99,7 @@ For matrix problems across all three platforms, see the [2D arrays practice road
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | [Solution 1](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch1.md) · [Solution 2](./LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Rotate Array](https://leetcode.com/problems/rotate-array/) | In-place array rotation | N/A | N/A | To Do |
 | Medium | LeetCode | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Two-dimensional array transformation | N/A | N/A | To Do |
-| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./05-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./05-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
+| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./04-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./04-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
 | Medium | LeetCode | [Game of Life](https://leetcode.com/problems/game-of-life/) | In-place 2D array simulation | N/A | N/A | To Do |
 | Medium | LeetCode | [Rotate Image](https://leetcode.com/problems/rotate-image/) | In-place matrix transpose and reverse | N/A | N/A | To Do |
 | Medium | LeetCode | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Prefix sums / count subarrays | N/A | N/A | To Do |

@@ -66,16 +66,16 @@ Use the [handbook](../README.md) for the numbered chapters and the [study roadma
 | Topic | Concepts and variations | Priority | Material |
 |---|---|:---:|---|
 | Arrays | Static arrays, dynamic arrays, indexing, traversal | P0 | [Available](../Ch-06-Arrays/01-Array-Fundamentals/README.md) |
-| Array Operations | Insertion, deletion, searching, updating, rotation, reversal | P0 | [Available](../Ch-06-Arrays/01-Array-Fundamentals/README.md) · [Planned · Array Rotation and Reversal](../Ch-06-Arrays/04-Array-Rotation-and-Reversal) |
-| Subarrays | Contiguous subarrays, enumeration, maximum subarray | P0 | [Available](../Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/Readme.md#31-subarray) · [Planned · Subarray Enumeration](../Ch-06-Arrays/06-Subarray-Enumeration) |
-| Subsequences | Generation, counting, optimization | P0 | [Available](../Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/Readme.md#33-subsequence) · [Planned · Subsequence Counting and Optimization](../Ch-06-Arrays/07-Subsequence-Counting-and-Optimization) |
-| Multidimensional Arrays | 2D, 3D and multidimensional arrays | P1 | [Available](../Ch-06-Arrays/05-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md) |
-| Matrix Algorithms | Transpose, rotation, spiral traversal, diagonal traversal | P1 | [Available](../Ch-06-Arrays/05-Multidimensional%20Arrays/README.md) · [Planned · Diagonal Traversal](../Ch-06-Arrays/08-Diagonal-Traversal) |
-| Matrix Operations | Matrix multiplication, searching, row and column operations | P0 | [Available](../Ch-06-Arrays/05-Multidimensional%20Arrays/2D/README.md) · [Planned · Matrix Multiplication](../Ch-06-Arrays/09-Matrix-Multiplication) |
-| Kadane's Algorithm | Maximum, minimum and circular subarray | P0 | [Available](../Ch-03-Basic-Programming-Questions/README.md#-question-74-kadanes-algorithm-maximum-subarray-sum) · [Planned · Minimum and Circular Kadane](../Ch-06-Arrays/10-Minimum-and-Circular-Kadane) |
+| Array Operations | Insertion, deletion, searching, updating, rotation, reversal | P0 | [Available](../Ch-06-Arrays/01-Array-Fundamentals/README.md) |
+| Subarrays | Contiguous subarrays, enumeration, maximum subarray | P0 | [Available](../Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/Readme.md#31-subarray) · [Planned · Subarray Enumeration](../Ch-06-Arrays/05-Subarray-Enumeration) |
+| Subsequences | Generation, counting, optimization | P0 | [Available](../Ch-10-Two-Pointers-and-Sliding-Window/02_Sliding_Window/Readme.md#33-subsequence) · [Planned · Subsequence Counting and Optimization](../Ch-06-Arrays/06-Subsequence-Counting-and-Optimization) |
+| Multidimensional Arrays | 2D, 3D and multidimensional arrays | P1 | [Available](../Ch-06-Arrays/04-Multidimensional%20Arrays/01-Introduction-to-Multidimensional-Arrays/Readme.md) |
+| Matrix Algorithms | Transpose, rotation, spiral traversal, diagonal traversal | P1 | [Available](../Ch-06-Arrays/04-Multidimensional%20Arrays/README.md) · [Planned · Diagonal Traversal](../Ch-06-Arrays/07-Diagonal-Traversal) |
+| Matrix Operations | Matrix multiplication, searching, row and column operations | P0 | [Available](../Ch-06-Arrays/04-Multidimensional%20Arrays/2D/README.md) · [Planned · Matrix Multiplication](../Ch-06-Arrays/08-Matrix-Multiplication) |
+| Kadane's Algorithm | Maximum, minimum and circular subarray | P0 | [Available](../Ch-03-Basic-Programming-Questions/README.md#-question-74-kadanes-algorithm-maximum-subarray-sum) · [Planned · Minimum and Circular Kadane](../Ch-06-Arrays/09-Minimum-and-Circular-Kadane) |
 | Prefix Sum | 1D and 2D prefix sums, range queries | P0 | [Available](../Ch-06-Arrays/02-Prefix-Sum-and-Difference-Array/README.md) |
-| Suffix Techniques | Suffix sum, suffix maximum, suffix minimum | P0 | [Planned · Suffix Techniques](../Ch-06-Arrays/11-Suffix-Techniques) |
-| Prefix and Suffix Products | Product except self | P0 | [Planned · Prefix and Suffix Products](../Ch-06-Arrays/12-Prefix-and-Suffix-Products) |
+| Suffix Techniques | Suffix sum, suffix maximum, suffix minimum | P0 | [Planned · Suffix Techniques](../Ch-06-Arrays/10-Suffix-Techniques) |
+| Prefix and Suffix Products | Product except self | P0 | [Planned · Prefix and Suffix Products](../Ch-06-Arrays/11-Prefix-and-Suffix-Products) |
 | Difference Arrays | 1D and 2D difference arrays, range updates | P0 | [Available](../Ch-06-Arrays/02-Prefix-Sum-and-Difference-Array/README.md) · [Planned · 2D Difference Arrays](../Ch-06-Arrays/13-2D-Difference-Arrays) |
 | Prefix XOR | XOR range queries | P0 | [Planned · Prefix XOR](../Ch-06-Arrays/14-Prefix-XOR) |
 

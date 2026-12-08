@@ -25,11 +25,11 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | 09 | Sorting Algorithms | 20 |
 | 10 | Two Pointers & Sliding Window | 21 |
 | 11 | Linked Lists | 36 |
-| 12 | Stacks | 15 |
+| 12 | Stacks | 16 |
 | 13 | Queues | 7 |
 | 14 | Hash Maps & Hash Tables | 5 |
 | 15 | Sets | 6 |
-| 16 | Recursion — The Complete Master Guide | 22 |
+| 16 | Recursion — The Complete Master Guide | 23 |
 | 17 | Backtracking | 11 |
 | 18 | Binary Trees | 20 |
 | 19 | Binary Search Trees (BST) | 8 |
@@ -97,8 +97,8 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Easy | LeetCode | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | Array traversal / prefix sum | [Question](./Ch-06-Arrays/LeetCode/Find%20Pivot%20Index/Question.md) | [Solution](./Ch-06-Arrays/LeetCode/Find%20Pivot%20Index/doc/Approch1.md) | Completed |
 | Easy | TakeUForward | [Largest Element](https://takeuforward.org/practice/dsa/largest-element?category=fundamentals&source=strivers-a2z-dsa-sheet) | Arrays | [Question](./Ch-06-Arrays/LeetCode/Largest%20in%20Array/Question.md) | [Solution](./Ch-06-Arrays/LeetCode/Largest%20in%20Array/Answer.md) | Completed |
 | Easy | LeetCode | [Maximum Product of Two Elements in an Array](https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/) | Single-pass array scan | N/A | N/A | To Do |
-| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | [Question](./Ch-06-Arrays/LeetCode/Pascal%27s%20Triangle/Question.md) | N/A | To Do |
-| Easy | LeetCode | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/) | Single-row construction | [Question](./Ch-06-Arrays/LeetCode/Pascal%27s%20Triangle%20II/Question.md) | N/A | To Do |
+| Easy | LeetCode | [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/) | Two-dimensional array construction | [Question](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/Questions.md) | [Solution](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/doc/Approch1.md) | Completed |
+| Easy | LeetCode | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/) | Single-row construction | [Question](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/Question.md) | [Solution](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/doc/Approch1.md) | Completed |
 | Easy | LeetCode | [Plus One](https://leetcode.com/problems/plus-one/) | Array traversal / carry handling | N/A | N/A | To Do |
 | Easy | LeetCode | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | Prefix sums | N/A | N/A | To Do |
 | Easy | LeetCode | [Remove Duplicates](https://leetcode.com/problems/remove-duplicates-from-sorted-array) | Two Pointers (Fast/Slow) | [Question](./Ch-06-Arrays/LeetCode/Remove%20Duplicates%20from%20Sorted%20Array/question.md) | [Solution](./Ch-06-Arrays/LeetCode/Remove%20Duplicates%20from%20Sorted%20Array/answer.md) | Completed |
@@ -124,7 +124,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/) | Arrays / alternating indices | [Question](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/Question.md) | [Solution 1](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch1.md) · [Solution 2](./Ch-06-Arrays/LeetCode/Rearrange%20Array%20Elements%20by%20Sign/docs/Approch2.md) | Completed |
 | Medium | LeetCode | [Rotate Array](https://leetcode.com/problems/rotate-array/) | In-place array rotation | N/A | N/A | To Do |
 | Medium | LeetCode | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Two-dimensional array transformation | N/A | N/A | To Do |
-| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./Ch-06-Arrays/05-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./Ch-06-Arrays/05-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
+| Medium | LeetCode | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Two-dimensional array traversal | [Question](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/Question.md) | [Solution](./Ch-06-Arrays/04-Multidimensional%20Arrays/2D/leetCode/docs/Approch1.md) | Completed |
 | Medium | LeetCode | [Game of Life](https://leetcode.com/problems/game-of-life/) | In-place 2D array simulation | N/A | N/A | To Do |
 | Medium | LeetCode | [Rotate Image](https://leetcode.com/problems/rotate-image/) | In-place matrix transpose and reverse | N/A | N/A | To Do |
 | Medium | LeetCode | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Prefix sums / count subarrays | N/A | N/A | To Do |
@@ -331,6 +331,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 | Medium | LeetCode | [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator) | Lazy Iterator Stack | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/docs/Approch1.solution.md) | Completed |
 | Medium | GeeksforGeeks | [Implement Stack Using Array](https://www.geeksforgeeks.org/problems/implement-stack-using-array/1) | Stacks | N/A | N/A | To Do |
 | Medium | LeetCode | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) | Stack implementation using queues | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/Question.md) | [Solution 1](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch1.Solution.md) · [Solution 2](./Ch-12-Stacks/06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch2.Solution.md) | Completed |
+| Medium | LeetCode | [Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Stack / directory depth and path lengths | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Longest%20Absolute%20File%20Path/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Longest%20Absolute%20File%20Path/doc/Approch1.md) | Completed |
 | Medium | LeetCode | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack design / minimum tracking | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Min%20Stack/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Min%20Stack/docs/Approch1.Solution.md) | Completed |
 | Medium | TakeUForward | [Next Greater Element II](https://takeuforward.org/practice/dsa/next-greater-element---2) | Stacks | N/A | N/A | To Do |
 | Medium | LeetCode | [Simplify Path](https://leetcode.com/problems/simplify-path) | Path Token Stack | [Question](./Ch-12-Stacks/06-LeetCode-Questions/Simplify%20Path/Question.md) | [Solution](./Ch-12-Stacks/06-LeetCode-Questions/Simplify%20Path/docs/Approch1.Solution.md) | Completed |
@@ -424,6 +425,7 @@ A chapter-wise DSA path from beginner foundations to advanced interview practice
 |---|---|---|---|---|---|---|
 | Medium | GeeksforGeeks | [Josephus Problem](https://www.geeksforgeeks.org/dsa/josephus-problem/) | Recursion / recurrence relation | N/A | N/A | To Do |
 | Medium | LeetCode | [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar) | State Inversion via Parent Index | N/A | N/A | To Do |
+| Medium | LeetCode | [Lexicographical Numbers](https://leetcode.com/problems/lexicographical-numbers/) | DFS over decimal prefixes | [Question](./Ch-16-Recursion/leetcode/Lexicographical%20Numbers/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Lexicographical%20Numbers/doc/Approch1.md) | Completed |
 | Medium | LeetCode | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Recursion / divide and conquer | [Question](./Ch-16-Recursion/leetcode/Pow%28x%2C%20n%29/Question.md) | [Solution](./Ch-16-Recursion/leetcode/Pow%28x%2C%20n%29/doc/Approch1.md) | Completed |
 | Medium | GeeksforGeeks | [Raise to Power of Its Own Reverse](https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1) | Recursion / fast exponentiation | N/A | N/A | To Do |
 | Medium | LeetCode | [Different Ways to Add Parentheses](https://leetcode.com/problems/different-ways-to-add-parentheses/) | Divide at each operator / combine recursive results | N/A | N/A | To Do |

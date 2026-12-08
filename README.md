@@ -51,7 +51,7 @@ These stages are a navigation aid across the existing numbered chapters. Problem
 - [🛠️ How to Contribute & Add Future Code](#️-how-to-contribute--add-future-code)
 - [🏆 Recommended 90-Day Study Schedule](#-recommended-90-day-study-schedule)
 
-Each tracker lists 305 practice questions. Abhishek’s tracker links 53 entries to both a local question and solution. Personal completion is tracked independently.
+Each tracker lists 307 practice questions. Abhishek’s tracker links 57 entries to both a local question and solution. Personal completion is tracked independently.
 
 ---
 

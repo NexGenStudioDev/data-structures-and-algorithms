@@ -38,3 +38,7 @@ For `rowIndex = 4`, the middle entry comes from adding the two `3`s in row 3. Re
 Can you produce the requested row using space proportional to a single row?
 
 The companion problem returns all rows up to a specified count. [Pascal’s Triangle](../Pascal%27s%20Triangle/Question.md)
+
+## Further reading
+
+[Detailed question](../../04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/Question.md) · [Solution walkthrough](../../04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle%20II/doc/Approch1.md)

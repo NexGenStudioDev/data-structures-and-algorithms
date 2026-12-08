@@ -41,7 +41,7 @@ The nine new directory moves cover 51 existing files, including tracking metadat
 | Chapter 26 / 08-LeetCode-Problems | [Chapter 26 / 10-LeetCode-Problems](../Ch-26-Dynamic-Programming/10-LeetCode-Problems) | Reserve 08 for Bitmask DP |
 | Chapter 28 / 04-LeetCode-Problems | [Chapter 28 / 05-LeetCode-Problems](../Ch-28-Advanced-Data-Structures/05-LeetCode-Problems) | Reserve 04 for Skip Lists and Probabilistic Structures |
 
-The pre-existing [05-Multidimensional Arrays move](../Ch-06-Arrays/05-Multidimensional%20Arrays) remains in place. The [25-problem matrix roadmap](../Ch-06-Arrays/05-Multidimensional%20Arrays/2D/Practice-Roadmap.md) was recovered from Git history as its own file because the current lesson lacked the section referenced by the old link.
+The multidimensional arrays material moved during the restructuring and is now in [section 04](../Ch-06-Arrays/04-Multidimensional%20Arrays). The [25-problem matrix roadmap](../Ch-06-Arrays/04-Multidimensional%20Arrays/2D/Practice-Roadmap.md) was recovered from Git history as its own file because the current lesson lacked the section referenced by the old link.
 
 ## Tracker reconciliation
 

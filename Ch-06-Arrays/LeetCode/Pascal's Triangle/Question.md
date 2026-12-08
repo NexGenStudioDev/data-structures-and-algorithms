@@ -38,3 +38,7 @@ For example, the two interior entries of row 3 come from `1 + 2` and `2 + 1` in 
 - Keep rows in order from the top of the triangle.
 
 The companion problem asks for a single row by index. [Pascal’s Triangle II](../Pascal%27s%20Triangle%20II/Question.md)
+
+## Further reading
+
+[Detailed question](../../04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/Questions.md) · [Solution walkthrough](../../04-Multidimensional%20Arrays/2D%20Rotate/leetcode/Pascal%27s%20Triangle/doc/Approch1.md)

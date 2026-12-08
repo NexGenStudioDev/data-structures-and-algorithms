@@ -21,6 +21,7 @@ Ch-12-Stacks/
 │   ├── Daily Temperatures/
 │   ├── Flatten Nested List Iterator/
 │   ├── Implement Stack using Queues/
+│   ├── Longest Absolute File Path/
 │   ├── Make The String Great/
 │   ├── Min Stack/
 │   ├── next-greater-element-i/
@@ -69,6 +70,7 @@ For GFG and TakeUForward questions, see the [repository-wide Practice Tracker](.
 | Medium | LeetCode | [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator) | Lazy Iterator Stack | [Question](./06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/Question.md) | [Solution](./06-LeetCode-Questions/Flatten%20Nested%20List%20Iterator/docs/Approch1.solution.md) | Completed |
 | Medium | GeeksforGeeks | [Implement Stack Using Array](https://www.geeksforgeeks.org/problems/implement-stack-using-array/1) | Stacks | N/A | N/A | To Do |
 | Medium | LeetCode | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) | Stack implementation using queues | [Question](./06-LeetCode-Questions/Implement%20Stack%20using%20Queues/Question.md) | [Solution 1](./06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch1.Solution.md) · [Solution 2](./06-LeetCode-Questions/Implement%20Stack%20using%20Queues/docs/Approch2.Solution.md) | Completed |
+| Medium | LeetCode | [Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Stack / directory depth and path lengths | [Question](./06-LeetCode-Questions/Longest%20Absolute%20File%20Path/Question.md) | [Solution](./06-LeetCode-Questions/Longest%20Absolute%20File%20Path/doc/Approch1.md) | Completed |
 | Medium | LeetCode | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack design / minimum tracking | [Question](./06-LeetCode-Questions/Min%20Stack/Question.md) | [Solution](./06-LeetCode-Questions/Min%20Stack/docs/Approch1.Solution.md) | Completed |
 | Medium | TakeUForward | [Next Greater Element II](https://takeuforward.org/practice/dsa/next-greater-element---2) | Stacks | N/A | N/A | To Do |
 | Medium | LeetCode | [Simplify Path](https://leetcode.com/problems/simplify-path) | Path Token Stack | [Question](./06-LeetCode-Questions/Simplify%20Path/Question.md) | [Solution](./06-LeetCode-Questions/Simplify%20Path/docs/Approch1.Solution.md) | Completed |
