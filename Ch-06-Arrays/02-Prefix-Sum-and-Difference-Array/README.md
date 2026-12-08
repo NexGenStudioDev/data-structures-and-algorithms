@@ -1,31 +1,35 @@
 # Prefix Sum & Difference Array — Complete DSA Notes
 
-Prefix sums turn repeated range reads into two lookups and a subtraction. Difference arrays turn repeated range additions into two boundary changes and one final scan. Both use the same idea of accumulating or canceling changes.
+A **prefix sum** is a running total. It helps you find the sum of part of an array without adding the same values again for every question.
 
-This chapter starts with zero-based indexing and builds up to JavaScript and C++ templates, hash maps, sweep lines, and 2D grids. It assumes you know arrays, loops, and basic Big-O notation.
+A **difference array** stores how much values change from one position to the next. When you add amounts to several ranges, you can record where each change starts and stops, then find all the final values in one pass.
+
+For example, in `[2, 4, 1, 7, 3]`, the sum from index `1` through `3` is `12`. To find that sum, take the total through index `3` (`14`) and remove the total before index `1` (`2`). To add `5` to those same positions, mark `+5` at index `1` and `-5` at index `4`. A running total of those marks gives the amount to add at each position.
 
 ---
 
 ## Start here
 
+If you know arrays and loops, start with [Foundations](#1-foundations), then read [Prefix Sum](#2-what-is-prefix-sum) and [Difference Array](#10-what-is-a-difference-array). Try the [worked checkpoint](#checkpoint--apply-updates-then-answer-queries) before moving on to hash maps and 2D grids.
+
 | What you want to do | Where to begin |
 |---|---|
 | Sum a range in a fixed array | [Padded prefix sums](#6-prefix-sum-with-an-extra-zero-size-n--1) |
-| Add values to several ranges, then read the final array | [Difference array markers](#13-record-an-inclusive-range-add-in-o1) and [overlapping updates](#142-detailed-dry-run-with-overlapping-updates) |
+| Add values to several ranges, then read the final array | [Difference array markers](#13-record-an-inclusive-range-add-in-o1) and [overlapping updates](#142-follow-updates-that-share-positions) |
 | Count subarrays with a given sum | [Prefix sum and a frequency map](#93-pattern-c--count-subarrays-with-sum-k-prefix-sum--hash-map) |
 | Revise before an interview or exam | [Cheat sheet](#22-final-cheat-sheet) and [worked checkpoint](#checkpoint--apply-updates-then-answer-queries) |
 
-This chapter includes runnable [JavaScript](./code/index.js) and [Python](./code/index.py) examples and reusable [C++](./code/index.cpp) functions. The chapter templates usually assume valid input ranges. The linked range-add implementations start from a zero baseline. Section 14 also shows how to apply those changes to an existing array.
+This chapter includes runnable [JavaScript](./code/index.js) and [Python](./code/index.py) examples and reusable [C++](./code/index.cpp) functions. The templates assume the given ranges fit inside the array. The linked range-add code starts with all zeros. Section 14 shows how to start with values already in the array.
 
 ## Table of Contents
 
 | Part | Topics |
 |---|---|
 | A | [Foundations](#1-foundations) |
-| B | [Prefix Sum](#2-what-is-prefix-sum) — motivation, construction, range queries, indexing, running sum, suffix sum |
-| B (continued) | [Prefix Sum Patterns](#9-prefix-sum-patterns) — partition, hash map, modulo, frequency, XOR, 2D |
-| C | [Difference Array](#10-what-is-a-difference-array) — construction, range updates, boundary cancellation, reconstruction |
-| C (continued) | [Advanced Difference Arrays](#15-advanced-difference-arrays) — 2D, sweep line, binary search on answers |
+| B | [Prefix Sum](#2-what-is-prefix-sum) — build running totals and use them to answer range questions |
+| B (continued) | [Prefix Sum Patterns](#9-prefix-sum-patterns) — split an array, count matches with a map, work with remainders, XOR, and grids |
+| C | [Difference Array](#10-what-is-a-difference-array) — store start and stop marks, then find the final values |
+| C (continued) | [Advanced Difference Arrays](#15-advanced-difference-arrays) — update rectangles, scan changes in order, and search for the first answer that works |
 | D | [Comparison and Selection](#16-prefix-sum-vs-difference-array) |
 | E | [Exam and Interview Preparation](#19-exam-ready-answers) |
 | E (continued) | [Practice Roadmap](#21-leetcode-practice-roadmap) and [Cheat Sheet](#22-final-cheat-sheet) |
@@ -38,7 +42,7 @@ This chapter includes runnable [JavaScript](./code/index.js) and [Python](./code
 
 ### 1.1 What is a prefix, suffix and subarray?
 
-A **prefix** starts at the beginning of an array. A **suffix** ends at the last element. A **subarray** is a contiguous portion of the array (its elements must be consecutive).
+A **prefix** starts at the first element. A **suffix** ends at the last element. A **subarray** is a stretch of elements next to each other, with no gaps. This is what **contiguous** means.
 
 ```text
 Index:      0   1   2   3   4
@@ -56,9 +60,9 @@ Subarray:       [4,  1,  7]
 | Subarray | `[4,1,7]` | Consecutive elements |
 | Subsequence | `[2,1,3]` | Order is preserved, but elements need not be consecutive |
 
-### 1.2 Range and indexing conventions
+### 1.2 How to count positions and read ranges
 
-Throughout these notes, the original array uses **zero-based indexing**. An inclusive range `[L,R]` includes both endpoints.
+The first position is index `0`. For an array with `n` elements and at least one value, the last position is `n - 1`. In `[L,R]`, `L` is the first index and `R` is the last index. The brackets include both ends, so this is called an **inclusive range**.
 
 ```text
 Index:     0    1    2    3    4
@@ -72,7 +76,7 @@ L = 1, R = 3
 Number of elements = R - L + 1 = 3
 ```
 
-A half-open range `[L,R)` includes `L` but excludes `R`. Its length is `R - L`. We use inclusive ranges unless stated otherwise. Valid non-empty ranges satisfy `0 <= L <= R < n`.
+A **half-open range** `[L,R)` starts at `L` and stops just before `R`. For example, `[1,4)` and `[1,3]` both contain indices `1`, `2`, and `3`. The first has length `4 - 1 = 3`. In these notes, `[L,R]` means an inclusive range. For an inclusive range, both indices must be inside the array, with `L <= R`.
 
 ### 1.3 What is a range query? What is a range update?
 
@@ -83,10 +87,9 @@ A half-open range `[L,R)` includes `L` but excludes `R`. Its length is `R - L`. 
 | Point query | Read index 2 | Read one value |
 | Point update | Add 5 to index 2 | Change one value |
 
-These two questions motivate the entire chapter:
+Use prefix sums when you often **read** the sum of part of a fixed array. Use a difference array when you need to **add** amounts to several ranges and read the final values after all updates.
 
-- How can we answer many **range sum queries** without repeatedly calculating sums? → Prefix Sum.
-- How can we apply many **range addition updates** without repeatedly visiting every affected element? → Difference Array.
+A loop that visits `n` values once takes `O(n)` time. `O(1)` means the amount of work stays the same as the array grows. **Extra space** means the memory needed on top of the input. When we count a returned array as part of that space, the notes say so.
 
 ---
 
@@ -96,9 +99,7 @@ These two questions motivate the entire chapter:
 
 ## 2. What is Prefix Sum?
 
-A prefix sum is the cumulative sum of elements from the beginning of an array to a particular position.
-
-In simple words: **previous total + current element = new total**.
+A prefix sum tells you the total from the first element up to a given point. To get the next total, **add the current value to the total so far**.
 
 ### Real-life example
 
@@ -112,7 +113,7 @@ Imagine tracking your daily savings:
 | 4 | 15 | 50 |
 | 5 | 10 | 60 |
 
-The last column is the prefix sum. If you want to know how much you saved on days 3–5, subtract the total at the end of day 2 from the total at the end of day 5: `60 - 30 = 30`.
+The last column is the running total. To find what you saved on days 3 through 5, start with `60` at the end of day 5 and take away the `30` saved before day 3. That leaves `30`.
 
 ### Array example
 
@@ -129,17 +130,17 @@ P[3] = 2 + 4 + 1 + 7 = 14
 P[4] = 14 + 3        = 17
 ```
 
-Mathematically, the inclusive prefix sum at index `i` is:
+The sum from index `0` through index `i` is written as
 
 $$P[i]=\sum_{k=0}^{i} A[k]$$
 
-The recurrence (relationship between the current and previous values) is:
+Each new total uses the one before it. This rule is called a **recurrence**.
 
 $$P[0]=A[0]$$
 
 $$P[i]=P[i-1]+A[i]\quad (i\geq1)$$
 
-The first prefix value is the first array element, not necessarily zero. The final prefix value is the total sum of the array.
+In this version, the first total is `A[0]`. When the array has at least one element, the last total is the sum of the whole array.
 
 ---
 
@@ -157,7 +158,7 @@ Query 3: sum(2, 4) = 1 + 7 + 3     = 11
 
 ### 3.1 Brute force
 
-For every query, traverse from `L` to `R` and add every element.
+For each question, walk from `L` through `R` and add the values one at a time. This direct method is called **brute force**.
 
 ```javascript
 function rangeSumBrute(nums, L, R) {
@@ -184,11 +185,11 @@ long long rangeSumBrute(const vector<int>& nums, int L, int R) {
 }
 ```
 
-One query costs O(R − L + 1), which is O(n) in the worst case. For `q` queries the worst-case time is O(nq).
+Each question visits `R - L + 1` values. A question that covers the whole array visits `n` values. If all `q` questions cover the whole array, there are `n × q` visits, or `O(nq)` time.
 
-### 3.2 The optimization idea
+### 3.2 Save the running totals once
 
-Many queries contain overlapping elements. Instead of adding those same elements again, store their cumulative sums once and subtract the unwanted portion.
+Two questions may ask about some of the same values. Save the running totals once. For each question, subtract the total before the range from the total at the end of the range.
 
 For `n = 100,000` and `q = 100,000`, if every brute-force query covers the whole array:
 
@@ -197,14 +198,14 @@ Brute force: n × q = 10,000,000,000 element visits
 Prefix sum:  n + q = 200,000 build iterations/query operations
 ```
 
-These are simplified operation counts, not execution-time measurements.
+These counts compare the number of steps. They do not measure how long the code takes to run.
 
-| Approach | Preprocessing | Per query | q queries including build | Auxiliary space |
+| Approach | Setup | Per question | q questions including setup | Extra space |
 |---|---|---|---|---|
 | Brute force | None | O(n) worst case | O(nq) | O(1) |
 | Prefix sum | O(n) | O(1) | O(n + q) | O(n) |
 
-Prefix sum is especially useful when there are many queries and the array does not change between them. For one short query, direct summation may be simpler.
+Save the running totals when you expect many questions about the same values. For a single short range, adding its values directly is often simpler.
 
 ---
 
@@ -215,7 +216,7 @@ Prefix sum is especially useful when there are many queries and the array does n
 1. Create a prefix array of the same size as the input.
 2. If the array is empty, return an empty prefix array.
 3. Set `prefix[0] = nums[0]`.
-4. Traverse from index 1 and store `prefix[i - 1] + nums[i]`.
+4. Start at index `1`. At each index `i`, store the previous total plus `nums[i]`.
 
 ### JavaScript
 
@@ -254,9 +255,9 @@ vector<long long> buildPrefix(const vector<int>& nums) {
 }
 ```
 
-### 4.2 Detailed dry run
+### 4.2 Follow the loop by hand
 
-Input: `[2,4,1,7,3]`.
+A **dry run** means following each step by hand. Try it with `[2,4,1,7,3]`.
 
 | Step | i | nums[i] | Calculation | Prefix state |
 |---|---:|---:|---|---|
@@ -269,19 +270,19 @@ Input: `[2,4,1,7,3]`.
 
 ### 4.3 Why does this work? (Loop invariant)
 
-A loop invariant is a property that remains true after every iteration.
+After the loop fills `prefix[i]`, that cell holds the sum from `0` through `i`. A rule that stays true after every loop step is called a **loop invariant**.
 
-- Base case: `prefix[0] = nums[0]`, which is the sum of the first element.
-- Inductive step: if `prefix[i-1]` is the sum of elements from 0 through `i-1`, adding `nums[i]` gives exactly the sum from 0 through `i`.
-- Therefore every prefix value is correct.
+- **Start.** `prefix[0] = nums[0]`, which is the sum of the first element.
+- **Next step.** The previous total already includes everything through `i - 1`. Add `nums[i]` to include index `i`.
+- **Finish.** The same rule applies to every cell the loop fills.
 
-Time complexity: **O(n)**. Auxiliary space: **O(n)** for the new array.
+The loop visits each value once, so it takes `O(n)` time. The new array stores `n` totals, so it uses `O(n)` space.
 
 ---
 
 ## 5. Range Sum using Prefix Sum
 
-### 5.1 Mathematical derivation (size n convention)
+### 5.1 Why the size-n formula works
 
 Suppose we want the sum from index `L` to index `R`, including both endpoints.
 
@@ -300,7 +301,7 @@ Remaining:        4  +  1  +  7        = 12
 
 $$\boxed{Sum(L,R)=P[R]-P[L-1]\quad(L>0)}$$
 
-If `L = 0`, there is nothing to subtract:
+When `L = 0`, the range starts at the first element. Use the total through `R` directly.
 
 $$\boxed{Sum(0,R)=P[R]}$$
 
@@ -322,7 +323,7 @@ long long rangeSum(const vector<long long>& prefix, int L, int R) {
 }
 ```
 
-These query functions assume valid indices and use the size-n prefix array from Section 4.
+Use these functions with the size-`n` prefix array from Section 4. Give them indices inside the original array, with `L <= R`.
 
 | Query | Calculation | Result |
 |---|---|---:|
@@ -347,7 +348,7 @@ These query functions assume valid indices and use the size-n prefix array from 
 
 ## 6. Prefix Sum with an extra zero (size n + 1)
 
-This is a common interview and competitive-programming convention because it eliminates the special case for `L = 0`.
+Put an extra `0` before the running totals. It makes the same formula work even when `L = 0`. This version is called a **padded prefix array**.
 
 Instead of `P[i]` representing the sum through index `i`, define `P[i]` as the sum of the **first i elements**.
 
@@ -375,7 +376,7 @@ $$\boxed{Sum(L,R)=P[R+1]-P[L]}$$
 
 For half-open `[L,R)`, it is `P[R] - P[L]`. This also works for an empty half-open range, since `P[L] - P[L] = 0`.
 
-Think of a padded prefix index as the boundary after that many elements. The first boundary of inclusive `[L,R]` is `L`. Its second boundary is `R + 1`.
+`P[L]` stops just before the first value you want. `P[R + 1]` includes the last value you want. Subtract the first total from the second to keep just the range.
 
 ![For the array 2, 4, 1, 7, 3, inclusive indices 1 through 3 sit between P[1] and P[4]. Subtracting 2 from 14 gives 12.](./Images/padded-prefix-range.png)
 
@@ -419,7 +420,7 @@ long long rangeSumPadded(const vector<long long>& prefix, int L, int R) {
 }
 ```
 
-### 6.1 Compare both conventions
+### 6.1 Compare the two prefix arrays
 
 | Property | Inclusive prefix (size n) | Padded prefix (size n+1) |
 |---|---|---|
@@ -430,11 +431,11 @@ long long rangeSumPadded(const vector<long long>& prefix, int L, int R) {
 | Total sum | P[n−1] for non-empty input | P[n] |
 | Empty input | [] | [0] |
 
-> Choose one convention and use it consistently. The padded convention is recommended for new range-query implementations, but both are correct.
+> Choose one way to build the prefix array and use the matching query formula. The extra-zero version has one formula for every valid range.
 
 ### 6.2 Practical application: Range Sum Query – Immutable (LC 303)
 
-The constructor performs preprocessing once. Each `sumRange` call takes O(1).
+The constructor builds the prefix array once when you create a `NumArray`. Each call to `sumRange` then uses two totals and one subtraction.
 
 ```javascript
 class NumArray {
@@ -458,13 +459,13 @@ public:
 };
 ```
 
-These classes reuse the padded builders above. The C++ `int` return matches LC 303's bounded results; for general large inputs, return `long long` instead.
+These classes use the extra-zero prefix array from above. The C++ example returns an `int` for this problem. Return `long long` in a version where the sum can be bigger than an `int` can hold.
 
 ---
 
 ## 7. Running Prefix Sum (Space-Optimized)
 
-Do we always need an additional prefix array? **No.** If we only need the current cumulative sum while traversing, a single variable is enough.
+If each step only needs the total so far, keep that total in one variable. Add the next value as you move through the array.
 
 ```javascript
 function printRunningSum(nums) {
@@ -501,11 +502,11 @@ sum = 0
   + 3 = 17
 ```
 
-Time complexity: O(n). Auxiliary space: O(1). However, earlier prefix sums are not stored, so arbitrary historical range queries are not available in O(1).
+One pass takes `O(n)` time and uses `O(1)` extra space. A single running total only gives you the sum through the current position. Store the earlier totals in an array if you need to look them up later.
 
 ### 7.1 In-place running sum (LC 1480)
 
-If the task requires returning all prefix sums and allows modifying the input, reuse the input array.
+If you need every running total and are allowed to change the input, write each total back to its original position. This is called working **in place**.
 
 ```javascript
 function runningSum(nums) {
@@ -525,13 +526,13 @@ vector<int> runningSum(vector<int>& nums) {
 }
 ```
 
-The computation is O(n) time and O(1) auxiliary working space. The C++ return-by-value may copy the result (O(n) output storage); the mutation itself needs no extra array. The example uses `int` to match LC 1480; use a wider type if the constraints demand it. Do not mutate the original array if later code needs its original values.
+The loop takes `O(n)` time and needs `O(1)` extra space while it runs. The C++ function returns a copy of the result, which uses `O(n)` space. Use a larger number type if totals can exceed the limit of `int`. Keep a copy or use a separate prefix array if you still need the original values.
 
 ---
 
 ## 8. Suffix Sum and Left–Right Partition
 
-A suffix sum is the cumulative sum from a position to the end of the array. Construct it from right to left.
+A **suffix sum** is the total from a position to the end of the array. Start at the right and add one value at a time as you move left.
 
 ```text
 Index:      0    1    2    3    4
@@ -544,7 +545,7 @@ $$S[n-1]=A[n-1]$$
 
 $$S[i]=A[i]+S[i+1]$$
 
-A padded suffix array uses `S[n] = 0`, making the recurrence valid for all original indices.
+Set `S[n] = 0` to represent the empty part after the last value. Then `S[i] = nums[i] + S[i + 1]` works even at the last index.
 
 ```javascript
 function buildSuffix(nums) {
@@ -568,7 +569,7 @@ vector<long long> buildSuffix(const vector<int>& nums) {
 }
 ```
 
-For a partition at index `i`:
+When you split the array at index `i`, decide which part contains `nums[i]`.
 
 | Partition definition | Using padded prefix P |
 |---|---|
@@ -577,11 +578,11 @@ For a partition at index `i`:
 | Right including i | P[n] − P[i] |
 | Right excluding i | P[n] − P[i+1] |
 
-The problem statement decides whether the current element belongs to the left part, the right part, or neither. Never assume the same convention for every question.
+Check where the current value belongs before choosing a formula. A pivot question can leave it out of both parts. An average-difference question puts it in the left part.
 
 ### 8.1 Running left and right sums
 
-If each split is evaluated in order, two variables can replace both arrays.
+If you check the splits from left to right, keep just two totals. At each step, move the current value from the right total to the left total.
 
 ```text
 nums = [2,5,3,9,5,3], original total = 27
@@ -609,11 +610,11 @@ The original total remains equal to `leftSum + rightSum`. Only the variables cha
 
 ## 9. Prefix Sum Patterns
 
-Prefix sum is a family of techniques. Recognizing which variation is needed is more important than memorizing code.
+The next examples use the same idea for different questions. Start by asking what you need from earlier positions. It could be a total, how often a total appeared, or the first index where you saw it.
 
 ### 9.1 Pattern A — Compare left and right sums (LC 724, LC 1991)
 
-A pivot index has equal sums strictly to its left and strictly to its right. The pivot element belongs to neither side.
+A **pivot index** has the same total on both sides. Add the values before it for the left total and the values after it for the right total.
 
 ```text
 nums = [1, 7, 3, 6, 5, 6]
@@ -663,7 +664,7 @@ Time O(n), auxiliary space O(1).
 
 ### 9.2 Pattern B — Compare left and right averages (LC 2256)
 
-Unlike a pivot index, Minimum Average Difference includes the current element in the left portion. This is the running prefix sum pattern with a remaining suffix sum.
+In Minimum Average Difference, add the current value to the left total before comparing averages. The right total contains the values still to come.
 
 $$LeftAvg=\left\lfloor\frac{LeftSum}{i+1}\right\rfloor$$
 
@@ -727,7 +728,7 @@ int minimumAverageDifference(const vector<int>& nums) {
 }
 ```
 
-These functions assume a non-empty array of non-negative integers, as in LC 2256. For non-negative integers, C++ integer division rounds down; for negative numbers, it truncates toward zero and is not generally equivalent to floor.
+The problem gives at least one value, and all values are zero or positive. For these values, integer division in C++ gives the same result as rounding down. With negative numbers, integer division instead drops the fractional part. For example, `-3 / 2` gives `-1`, while rounding down gives `-2`.
 
 | i | Left sum | Right sum | Left count | Right count | Left avg | Right avg | Difference | Best index |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -742,15 +743,15 @@ Output: `3`. Time O(n), space O(1).
 
 [Local problem statement](./Prefix%20Sum/leetcode/Running%20Prefix%20Sum/2256.%20Minimum%20Average%20Difference/README.md) · [Solution walkthrough](./Prefix%20Sum/leetcode/Running%20Prefix%20Sum/2256.%20Minimum%20Average%20Difference/docs/Approc1.md)
 
-**Important:** The last index is valid. The issue there is division by zero, not out-of-bounds array access. For `[0,1]`, the last index is the answer. A strict `<` comparison retains the smallest index on ties.
+Check the last index too. Its right part is empty, so use an average of `0` to avoid dividing by zero. For `[0,1]`, the last index is the answer. Update the answer only when the new difference is smaller. That keeps the first index if two differences tie.
 
 ### 9.3 Pattern C — Count subarrays with sum K (Prefix Sum + Hash Map)
 
 Representative problem: LC 560, Subarray Sum Equals K.
 
-We want the number of contiguous subarrays whose sum equals `k`, even when negative numbers are present.
+Count groups of neighboring values that add up to `k`. The values can be positive, negative, or zero.
 
-Using the padded prefix convention, the sum from L through R is:
+A subarray from `L` through `R` has sum `P[R + 1] - P[L]`. We want that difference to equal `k`.
 
 $$P[R+1]-P[L]=k$$
 
@@ -758,7 +759,7 @@ Rearrange:
 
 $$\boxed{P[L]=P[R+1]-k}$$
 
-At the current index, calculate the running sum. Every previous prefix equal to `runningSum - k` identifies one valid subarray ending at this index. Store frequencies because the same prefix can occur multiple times.
+At each index, find the total so far. An earlier total of `runningSum - k` gives a match, because subtracting it leaves exactly `k`. Use a **hash map**, a lookup table that stores a count for each total. If the earlier total appeared three times, you just found three subarrays ending here.
 
 ```text
 nums = [1, 2, 1, 2], k = 3
@@ -777,11 +778,11 @@ Subarray: nums[1..2] = [2, 1]
 
 ### Why initialize the map with `{0:1}`?
 
-Before processing any element, the empty prefix has sum 0. It must be counted once so that a subarray starting at index 0 is detected. For example, `[3]` with `k = 3` has one valid subarray.
+Before the first element, the running total is `0`. Store that total once. For `[3]` with `k = 3`, the first running total is `3`, so the earlier `0` lets us count the subarray `[3]`.
 
 ### Why look up before inserting the current prefix?
 
-If `k = 0`, inserting the current prefix first would allow it to match itself. That represents an empty subarray, which must not be counted.
+Look for matches using totals from earlier positions. If `k = 0` and you store the current total first, it can match itself and count an empty subarray by mistake.
 
 ### JavaScript
 
@@ -831,7 +832,7 @@ long long subarraySum(const vector<int>& nums, long long k) {
 | 2 | 1 | 4 | 1 | 1 | 2 | `{0:1,1:1,3:1,4:1}` |
 | 3 | 2 | 6 | 3 | 1 | 3 | `{0:1,1:1,3:1,4:1,6:1}` |
 
-Expected O(n) time with hash map operations, O(n) auxiliary space. C++ unordered-map operations can degrade in pathological collision cases. The brute-force incremental sum approach takes O(n²) time and O(1) space; a naive approach that recomputes each subarray from scratch takes O(n³).
+One pass takes expected `O(n)` time and uses up to `O(n)` extra space for the map. Map lookups can slow down when many keys are sent to the same place in the table. A direct solution that starts at every index and extends a running sum takes `O(n²)` time and `O(1)` extra space. Adding up every subarray from scratch takes `O(n³)` time.
 
 ### Negative numbers and repeated prefixes
 
@@ -843,11 +844,11 @@ Valid subarrays: [1,-1], [0], [1,-1,0]
 Answer = 3
 ```
 
-A standard sum-based variable sliding window is not reliable with arbitrary negative numbers because expanding or shrinking can change the sum in either direction. Prefix sum + hash map handles them naturally.
+Use the map when the array can contain negative values. A window can get smaller in sum when you add a negative number. That breaks the usual rule of growing the window to increase its sum.
 
 ### 9.4 Pattern D — Longest subarray with a given sum
 
-To count subarrays, store frequencies. To maximize length, store the **earliest index** of each running prefix sum. Use index `-1` to represent the empty prefix (before index 0).
+For the count problem, store how many times each total appeared. For the longest subarray, store the **first index** where each total appeared. Use index `-1` for the empty prefix just before index `0`.
 
 ```javascript
 function longestSubarrayWithSum(nums, k) {
@@ -868,13 +869,13 @@ console.log(longestSubarrayWithSum([1, -1, 5, -2, 3], 3)); // 4
 
 The longest matching subarray is `[1,-1,5,-2]`. Do not overwrite an earlier index with a later one because that would shorten future subarrays.
 
-For LC 525 (Contiguous Array), transform each `0` into `-1` and each `1` into `+1`. The longest subarray with equal counts of 0 and 1 becomes the longest zero-sum subarray. Expected O(n) time and O(n) space.
+For LC 525 (Contiguous Array), treat each `0` as `-1` and each `1` as `+1`. Groups with equal numbers of zeros and ones now add up to zero. Find the longest group that adds up to zero in expected `O(n)` time and `O(n)` extra space.
 
 ### 9.5 Pattern E — Prefix Sum + Modulo
 
 Representative problem: LC 974, Subarray Sums Divisible by K.
 
-If two prefix sums have the same remainder modulo a positive integer k, their difference is divisible by k.
+**Modulo** gives the remainder after division. If two totals leave the same remainder when you divide them by a positive `k`, their difference divides evenly by `k`. For example, `7` and `17` both leave a remainder of `2` when divided by `5`. Their difference is `10`.
 
 $$P[b]\equiv P[a]\pmod{k}\Rightarrow (P[b]-P[a])\bmod k=0$$
 
@@ -894,13 +895,13 @@ function subarraysDivByK(nums, k) {
 console.log(subarraysDivByK([4, 5, 0, -2, -3, 1], 5)); // 7
 ```
 
-For the same example, the normalized prefix remainders are `[0,4,4,4,2,4,0]`. Remainder 4 occurs four times, giving 6 pairs; remainder 0 occurs twice, giving 1 pair; total 7. Normalize remainders in JavaScript and C++ because `%` can return a negative remainder. The code assumes `k > 0`.
+For this example, the remainders are `[0,4,4,4,2,4,0]`. The four occurrences of `4` make six matching pairs. The two occurrences of `0` make one more, for a total of seven. In JavaScript and C++, `%` can give a negative value. The formula in the code keeps every remainder between `0` and `k - 1`, so values such as `-1` and `4` match when `k = 5`. The code assumes `k > 0`.
 
 Expected O(n) time, O(min(n+1,k)) auxiliary space for the map.
 
 ### 9.6 Pattern F — Prefix Frequency / Counting
 
-Sometimes we need a count rather than the sum of raw values. Replace each element with an indicator: `1` if it satisfies a condition, otherwise `0`.
+To count how many values match a rule, write `1` for each match and `0` for everything else. The sum of those marks gives the count.
 
 ```text
 nums:       [2, 5, 3, 8, 6]
@@ -910,11 +911,11 @@ Prefix:  [0, 1, 1, 1, 2, 3]   (padded)
 Count even numbers in [1,4] = P[5] - P[1] = 3 - 1 = 2
 ```
 
-Use the padded prefix builder on `nums.map(x => x % 2 === 0 ? 1 : 0)` in JavaScript. This also works for counting occurrences of a particular character, vowel, category, or predicate. For multiple fixed categories, build one prefix per category; with c categories, preprocessing and space are O(nc), and each category query is O(1).
+In JavaScript, `nums.map(x => x % 2 === 0 ? 1 : 0)` makes the list of marks for even numbers. The same idea works for counts of a letter or any fixed group. With `c` groups, build one prefix array per group. Building and storing them takes `O(nc)`, and a question about one group takes `O(1)`.
 
 ### 9.7 Pattern G — Prefix XOR
 
-XOR is not addition, but a similar prefix technique works because `x ^ x = 0` and `x ^ 0 = x`.
+**XOR** is a bit operation. Two equal values cancel when you XOR them, since `x ^ x = 0`. Also, XOR with zero leaves a value alone. These two rules let us remove the prefix before a range and keep the XOR inside it.
 
 ```text
 nums = [1, 3, 4, 8]
@@ -934,11 +935,11 @@ function xorQueries(arr, queries) {
 }
 ```
 
-This solves the core of LC 1310. JavaScript bitwise operators use signed 32-bit integers (use BigInt consistently for wider integer XOR). Not every prefix operation has such an inverse: prefix minimum or maximum cannot generally answer arbitrary range min/max by subtraction.
+This is the main idea in LC 1310. JavaScript applies number-based XOR to signed 32-bit integers. For larger integer values, use `BigInt` throughout. The method depends on being able to cancel an earlier prefix. A minimum or maximum has no such cancellation rule.
 
 ### 9.8 Pattern H — 2D Prefix Sum (Matrix)
 
-In a matrix, a 2D prefix sum allows us to answer the sum of a rectangular region in O(1) after O(rows × cols) preprocessing.
+A **matrix** is a grid of rows and columns. Build a table of running totals for rectangles that start at the top-left corner. That takes `O(rows × cols)` time and lets you find the sum of any rectangle in `O(1)` time.
 
 Use a padded matrix `P` of size `(rows+1) × (cols+1)`. `P[r][c]` stores the sum of the first r rows and c columns (original rows 0 through r−1, columns 0 through c−1).
 
@@ -952,9 +953,9 @@ Original matrix A          Padded prefix matrix P
                                3 [ 0 12 27 45 ]
 ```
 
-### Construction: inclusion–exclusion
+### Build the table without counting any cell twice
 
-To construct `P[r+1][c+1]`, add the top rectangle, the left rectangle and the current cell. The top-left overlap was counted twice, so subtract it once.
+To fill `P[r+1][c+1]`, add the rectangle above, the rectangle to the left, and the current cell. The two rectangles share some cells. Subtract that shared part once. This add-and-subtract method is called **inclusion–exclusion**.
 
 $$\boxed{P[r+1][c+1]=A[r][c]+P[r][c+1]+P[r+1][c]-P[r][c]}$$
 
@@ -964,9 +965,9 @@ Top rectangle + Left rectangle − Top-left overlap + Current cell
 
 At original cell (1,1): `5 + P[1][2] + P[2][1] - P[1][1] = 5 + 3 + 5 - 1 = 12`.
 
-### Query formula (inclusive coordinates)
+### Find the sum of a rectangle
 
-Top-left `(r1,c1)`, bottom-right `(r2,c2)`:
+The top-left cell is `(r1,c1)` and the bottom-right cell is `(r2,c2)`. Include both cells. Remove the strip above and the strip to the left. Add back the corner those strips share, because it was subtracted twice.
 
 $$\boxed{Sum=P[r_2+1][c_2+1]-P[r_1][c_2+1]-P[r_2+1][c_1]+P[r_1][c_1]}$$
 
@@ -1028,7 +1029,7 @@ long long sumRegion(const vector<vector<long long>>& P,
 }
 ```
 
-Assumes a rectangular matrix and valid query coordinates. Build O(rows × cols), auxiliary space O(rows × cols) for non-empty dimensions, query O(1). In JavaScript, do not use `Array(rows).fill(Array(cols).fill(0))` because every row would reference the same inner array.
+Each input row must have the same length. Use row and column numbers inside the grid. For a grid with at least one row and column, building the table takes `O(rows × cols)` time and space. A rectangle sum takes `O(1)` time. In JavaScript, create a new array for each row. With `Array(rows).fill(Array(cols).fill(0))`, all rows would share the same array, so changing one row would change the others.
 
 ---
 
@@ -1038,7 +1039,7 @@ Assumes a rectangular matrix and valid query coordinates. Build O(rows × cols),
 
 ## 10. What is a Difference Array?
 
-A difference array stores the change between each element and its previous element rather than the cumulative total.
+A **difference array** tells you how much each value changed from the one just before it. Keep the first value as it is. For each later value, subtract the previous value.
 
 ```text
 Index:      0   1   2   3   4
@@ -1056,9 +1057,9 @@ $$D[0]=A[0]$$
 
 $$\boxed{D[i]=A[i]-A[i-1]\quad(i\geq1)}$$
 
-A negative difference simply means the original value decreased at that position. A difference array is NOT a sorted array and is NOT the absolute difference between adjacent values.
+Keep the sign. A positive difference means the value went up, zero means it stayed the same, and a negative difference means it went down. For example, moving from `4` to `1` gives `1 - 4 = -3`.
 
-### Real-life analogy
+### Example with subscriptions
 
 Imagine a shop where the daily number of active subscriptions changes:
 
@@ -1068,11 +1069,11 @@ Change today:      +3  +0  +2  -1  +0
 Active total:       3   3   5   4   4
 ```
 
-The changes are the difference representation. The running total reconstructs the active subscriptions. In a range update, we similarly mark when an added value starts and when it stops.
+The change column tells you what was added or removed that day. Adding those changes as you go tells you how many subscriptions are active. A range update works the same way. Write down when its effect begins and when it ends.
 
 ## 11. Why do we need Difference Array?
 
-Consider an array with many range updates. Every update `[L,R,value]` means **add value to all indices from L through R** (inclusive).
+Each update `[L,R,value]` means **add `value` at every index from `L` through `R`**. A negative value subtracts from every index in that range.
 
 ```text
 Initial = [0, 0, 0, 0, 0]
@@ -1112,13 +1113,13 @@ vector<long long> applyUpdatesBrute(const vector<int>& nums,
 }
 ```
 
-For `m` updates, time is O(n + sum of updated range lengths), or O(n + nm) worst case. Auxiliary space is O(1) excluding the returned copy, or O(n) if that copy is counted.
+The direct method copies the `n` input values and then walks every range. With `m` updates that each cover the whole array, this costs `O(n + nm)` time. It needs `O(1)` extra working space apart from the returned copy, which takes `O(n)` space.
 
-We can optimize each additive range update to two constant-time boundary changes and reconstruct the final array once.
+With a difference array, write two marks per update. After you record every update, make one pass to find the final values.
 
-## 12. Constructing and reconstructing a Difference Array
+## 12. Build a difference array and get the values back
 
-### 12.1 Construction
+### 12.1 Build the difference array
 
 ```javascript
 function buildDifference(nums) {
@@ -1146,9 +1147,9 @@ vector<long long> buildDifference(const vector<int>& nums) {
 }
 ```
 
-### 12.2 Reconstructing the original array
+### 12.2 Get the original values back
 
-Take a running prefix sum of the difference array.
+Keep a running total of the differences. Each new total is the original value at that index. Getting the values back this way is called **reconstruction**.
 
 $$\boxed{A[i]=\sum_{k=0}^{i} D[k]}$$
 
@@ -1191,13 +1192,13 @@ vector<long long> reconstruct(const vector<long long>& diff) {
 }
 ```
 
-### 12.3 Why are they inverse operations?
+### 12.3 Why does adding the differences work?
 
-When we add the differences, all intermediate terms cancel:
+Each middle value is added once and subtracted once. Those pairs cancel, leaving the value at the index you want.
 
 $$A[0]+(A[1]-A[0])+(A[2]-A[1])+\cdots+(A[i]-A[i-1])=A[i]$$
 
-This is called a **telescoping sum**.
+A sum in which the middle terms cancel this way is called a **telescoping sum**.
 
 ```text
 Original array -- Difference --> Changes
@@ -1207,18 +1208,18 @@ Original array <-- Prefix sum -- Changes
 [2,4,1,7,3] <-- [2,2,-3,6,-4]
 ```
 
-Construction and reconstruction each take O(n) time and O(n) space for a new array. Reconstruction can also be done in-place with O(1) extra working space.
+Building the differences or getting the values back takes one pass, or `O(n)` time. A new output array takes `O(n)` space. If you can replace each difference with the running total, getting the values back takes `O(1)` extra working space.
 
 ## 13. Record an inclusive range add in O(1)
 
-Add `value` to the marker at `L` and subtract it at `R + 1`. The first marker starts the effect. The second stops it at the first index after the range.
+Add `value` to the marker at `L`. Subtract it at `R + 1`, the first index after the range. Add an extra cell at the end if you want to write a stop mark even when the range reaches the last element. That extra cell is called a **sentinel**.
 
 | Difference array length | Start marker | Stop marker |
 |---|---|---|
 | `n + 1` with a sentinel | `D[L] += value` | Always write `D[R + 1] -= value` |
 | `n` | `D[L] += value` | Write `D[R + 1] -= value` when `R + 1 < n` |
 
-With either convention, reconstruct exactly `n` entries. A half-open update `[L,R)` ends before `R`, so its stop marker goes at `R`.
+Return one final value for each of the `n` input positions. For a half-open update `[L,R)`, index `R` is already outside the range, so put the stop mark there.
 
 ### 13.1 Visual explanation — one update
 
@@ -1240,7 +1241,7 @@ Prefix sum:    [0,  5,  5,  5,  0,  0]
 
 ### 13.2 Why subtract at R+1 and not R?
 
-The range includes R. A running sum starts applying a difference at its own index. If we subtract at R, the effect stops before R receives it.
+The range still includes index `R`. If you subtract at `R`, the running change drops too soon and that last index misses the update. Put the stop mark at the next index.
 
 ```text
 Wrong:   D[1] += 5; D[3] -= 5
@@ -1252,17 +1253,17 @@ D:       [0,5,0,0,-5,0]
 Result:  [0,5,5,5, 0,0]
 ```
 
-### 13.3 Why do interior differences stay the same?
+### 13.3 Why do the differences inside the range stay the same?
 
 For two neighboring values that both receive `v`, their difference remains unchanged:
 
 $$(A[i]+v)-(A[i-1]+v)=A[i]-A[i-1]$$
 
-Only the boundaries change:
+Look at the two places where only one of the neighboring values gets the update.
 
-- At L, the current value increases but the previous value does not → add v to D[L].
-- At R+1, the previous value increases but the current value does not → subtract v from D[R+1].
-- Everywhere else, the changes cancel.
+- At `L`, the current value gets `v` and the previous value stays as it was. Add `v` to `D[L]`.
+- At `R + 1`, the previous value got `v` and the current value stays as it was. Subtract `v` from `D[R + 1]`.
+- At every other position, the two values get the same change, so their difference stays the same.
 
 ### 13.4 Boundary case: R = n−1
 
@@ -1276,9 +1277,9 @@ if (R + 1 < n) {
 }
 ```
 
-No stop marker is necessary inside the original array because the effect should continue through its last element.
+With an array of length `n`, skip the stop mark in this case. The update should continue through the last element anyway.
 
-Alternatively, allocate a difference array of size `n + 1` with one extra sentinel. Then both boundary operations are always valid for valid updates. Reconstruct only the first n positions.
+With an array of length `n + 1`, the extra cell is at index `n`. This lets you always write both marks and use the same loop for every valid update.
 
 ```javascript
 const D = new Array(n + 1).fill(0);
@@ -1286,13 +1287,13 @@ D[L] += value;
 D[R + 1] -= value;
 ```
 
-The extra cell is a bookkeeping position, not an additional result element. We use this sentinel approach in the next section.
+Use the extra cell only to hold a stop mark. In the next section, the result still contains the original `n` positions.
 
-## 14. Complete optimal Difference Array algorithm
+## 14. Apply all updates and find the final array
 
 ### 14.1 Algorithm for an existing array
 
-We can maintain a zero-initialized difference array for **only the changes**. After all updates, take a prefix sum of those changes and add it to the original values. This avoids converting the original array itself into differences. Alternatively, build the original difference array and apply the same boundary operations directly; reconstruct it without adding the original again.
+Start with `n + 1` zeros. Record only the new updates in this array. Then scan from left to right, keeping a running total of those changes. At each position, add that total to the original value. This version leaves the input alone. Section 14.5 shows how to start from the differences of the original values instead.
 
 ### JavaScript
 
@@ -1348,9 +1349,9 @@ vector<long long> applyRangeUpdates(const vector<int>& nums,
 }
 ```
 
-The templates assume valid inclusive updates. For LC 370 (Range Addition), pass an initial array of n zeros. For LC 1109 (Corporate Flight Bookings), convert the 1-indexed endpoints to zero-based first.
+The code expects valid ranges that include both ends. For LC 370 (Range Addition), start with `n` zeros. For LC 1109 (Corporate Flight Bookings), subtract `1` from both flight numbers before using them as array indices.
 
-### 14.2 Detailed dry run with overlapping updates
+### 14.2 Follow updates that share positions
 
 ```text
 nums = [0,0,0,0,0], n = 5
@@ -1386,7 +1387,7 @@ D[3] -= (-1) ->  1
 D = [-1, 2, 3, 1, -2, -3]
 ```
 
-Notice the sign reversal: stopping a negative update requires adding its opposite. Also, use `+=` and `-=` instead of `=` because multiple updates can share a boundary.
+To stop a negative update, add the same amount back. For example, subtracting `-1` at the stop index adds `1`. Use `+=` and `-=` so each new mark adds to any marks already at that index.
 
 | State | D[0] | D[1] | D[2] | D[3] | D[4] | D[5] (sentinel) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1395,7 +1396,7 @@ Notice the sign reversal: stopping a negative update requires adding its opposit
 | After U2 | 0 | 2 | 3 | 0 | −2 | −3 |
 | After U3 | −1 | 2 | 3 | 1 | −2 | −3 |
 
-**Reconstruction:**
+**Find each final value**
 
 | i | diff[i] | Previous running | New running | Original value | Result[i] |
 |---:|---:|---:|---:|---:|---:|
@@ -1405,11 +1406,11 @@ Notice the sign reversal: stopping a negative update requires adding its opposit
 | 3 | 1 | 4 | 5 | 0 | 5 |
 | 4 | −2 | 5 | 3 | 0 | 3 |
 
-Final output: `[-1,1,4,5,3]`. Do not return the sentinel.
+The first `n` entries give the answer `[-1,1,4,5,3]`.
 
-For the existing input `[2,4,1,7,3]`, add those same cumulative changes element by element to obtain `[1,5,5,12,6]`.
+If you start with `[2,4,1,7,3]`, add the same running change at each position. The final array becomes `[1,5,5,12,6]`.
 
-### 14.3 Proof of correctness
+### 14.3 Why the updates land in the right places
 
 Consider a single update `[L,R,v]`. The prefix sum of its boundary markers at position i is:
 
@@ -1417,7 +1418,7 @@ Consider a single update `[L,R,v]`. The prefix sum of its boundary markers at po
 - v when L <= i <= R: only the start marker has been reached.
 - 0 when i > R: the start and stop markers cancel.
 
-This is exactly the required update. Additions are linear, so the prefix sum of all boundary markers equals the sum of all updates affecting each position. Adding that sum to the original value produces the correct final array.
+One pair of marks adds exactly the right amount to one range. With several updates, their marks add together. The running total at each position is therefore the sum of all the updates that cover it. Add that total to the original value to get the result.
 
 ### 14.4 Complexity
 
@@ -1430,7 +1431,7 @@ This is exactly the required update. Additions are linear, so the prefix sum of 
 | Total | O(n + m) |
 | Auxiliary space | O(n) |
 
-O(1) is the cost of recording an update, not the cost of immediately producing all updated values. Reconstructing the full array necessarily visits all n output positions.
+Recording two marks takes `O(1)` time per update. Finding all final values takes a separate `O(n)` pass after the updates.
 
 ### 14.5 Alternative: update the original difference array directly
 
@@ -1447,7 +1448,7 @@ function applyUpdatesUsingOriginalDiff(nums, updates) {
 }
 ```
 
-Both versions produce the same result. The difference is that this version already includes the original values in its representation, so you must **not** add them again during reconstruction.
+This version starts with the differences of the original values. The running total already gives the complete result, so return it directly.
 
 ### 14.6 Edge cases for difference arrays
 
@@ -1463,7 +1464,7 @@ Both versions produce the same result. The difference is that this version alrea
 | [4,5] | [] | [4,5] | No updates |
 | [0,0,0] | [[0,1,2],[1,2,3]] | [2,5,3] | Overlapping updates |
 
-An empty array cannot have a valid non-empty range update. Reject invalid ranges if your application accepts untrusted input; algorithm templates normally assume valid inputs under the problem constraints.
+An empty array has no positions to update. The examples assume the inputs follow the problem rules. If other code can pass in a range, check that both endpoints are inside the array and that the left endpoint comes first or equals the right endpoint.
 
 ---
 
@@ -1506,11 +1507,11 @@ function carPooling(trips, capacity) {
 console.log(carPooling([[2,1,5],[3,3,7]], 4)); // false
 ```
 
-If the largest location is U and there are m trips, time O(m + U + 1), space O(U + 1). Notice the subtraction happens at `end`, not `end + 1`, because the interval is half-open.
+With `m` trips and largest stop number `U`, the code takes `O(m + U + 1)` time and `O(U + 1)` space. Passengers get out at `end`, so the count drops at that stop.
 
 ### 15.2 Pattern B — Sparse Difference Array / Sweep Line
 
-If coordinates can be very large, allocating an array of size U may be impossible. Store only the coordinates at which something changes and process those coordinates in sorted order.
+Suppose bookings change only at a few times, but the times can be very large numbers. Use a map to store just the times with a change. Then visit those times from earliest to latest. This is a **sparse difference array** because it stores only changes. The ordered pass is called a **sweep line**.
 
 ```javascript
 function maxOverlap(intervals) {
@@ -1532,15 +1533,15 @@ function maxOverlap(intervals) {
 console.log(maxOverlap([[1,5],[3,7],[5,8]])); // 2
 ```
 
-For m intervals, at most 2m distinct event coordinates are stored. Expected O(m log m) time and O(m) space. Use a sorted `map` in C++ or sort a vector of events. Aggregate changes at the same coordinate before checking active intervals; this handles simultaneous starts and ends according to half-open semantics.
+For `m` intervals, store at most `2m` times. Sorting the times gives expected `O(m log m)` time and `O(m)` space in this approach. In C++, use a sorted `map` or sort a vector of changes. If several events occur at the same time, add their changes together first. For half-open intervals, that drops bookings that end at that time and adds bookings that start there.
 
-This technique is useful for meeting schedules, booking overlaps, population changes, and event timelines. For inclusive integer intervals, place the stop marker at `end + 1` instead (when representable). For continuous closed intervals, equal-coordinate event ordering needs special handling; do not blindly add 1.
+The same idea works for meeting rooms, bookings, and population counts. If the range includes its final whole-number position, the stop mark goes at `end + 1` when that value fits the number type. For real-valued times with both ends included, process starts before ends at the same time when counting overlap. An interval that ends at that time still counts there.
 
 ### 15.3 Pattern C — 2D Difference Array (Rectangle Updates)
 
-Suppose we have a matrix and must add a value to every cell within many rectangular regions. Updating each cell independently is expensive.
+Suppose you need to add values to several rectangles in a grid. Visiting every cell for every update repeats work when the rectangles are large or share cells.
 
-Use a padded 2D difference matrix D of size `(rows + 1) × (cols + 1)`. For an inclusive rectangle `(r1,c1)` to `(r2,c2)` and value v:
+Give the difference grid `D` one extra row and one extra column so the stop marks always fit. For the rectangle from `(r1,c1)` through `(r2,c2)`, write these four marks to add `v`.
 
 ```text
 D[r1][c1]         += v    // start
@@ -1561,7 +1562,7 @@ r2      |----------------|
 r2+1    -v--------------- +v
 ```
 
-A 2D prefix sum propagates the top-left addition to all cells below and to its right. The negative markers cancel the effect past the right and bottom edges. A cell beyond both edges would receive `v - v - v = -v`. The bottom-right marker adds one `v` there so the net change is zero.
+The first mark adds `v` at its own cell and to all cells below and to its right. The two minus marks stop the change past the right and bottom edges. A cell past both edges would get `v - v - v = -v`. Put a final plus mark there so those cells end up with a change of zero.
 
 ### Worked example
 
@@ -1650,13 +1651,13 @@ vector<vector<long long>> rectangleUpdates(
 }
 ```
 
-For a non-empty R × C matrix and m updates: O(1) recording time per rectangle, O(RC + m) total time, O(RC) auxiliary space. See LC 2536, Increment Submatrices by One. The templates assume a rectangular matrix and valid inclusive bounds.
+For a non-empty grid with `R` rows, `C` columns, and `m` updates, each set of four marks takes `O(1)` time to write. The total work is `O(RC + m)`, with `O(RC)` extra space. The code expects rows of equal length and both endpoints of a rectangle inside the grid. See LC 2536, Increment Submatrices by One.
 
 ### 15.4 Pattern D — Difference Array + Binary Search on the Answer
 
-Sometimes the task asks for the minimum number of operations needed to satisfy a condition. If applying more operations can never turn a feasible answer into an infeasible one, binary search can find the first feasible prefix of operations.
+Suppose you want the fewest updates from the start of a list that are enough to meet a goal. If using more updates can never make a working answer fail, use binary search to find the first number of updates that works.
 
-Example (LC 3356-style): each query `[L,R,v]` provides up to v units of independent decrement capacity to each element in its range. Find the minimum number of queries needed so every element can be reduced to zero.
+In this example, based on LC 3356, each update `[L,R,v]` lets you subtract any amount from `0` through `v` at each position in the range. You can choose a different amount at each position. Find how many updates from the start of the list are needed to make every value zero.
 
 ```text
 nums    = [2,0,2]
@@ -1698,7 +1699,7 @@ function minQueriesToZero(nums, queries) {
 console.log(minQueriesToZero([2,0,2], [[0,2,1],[0,2,1],[1,1,3]])); // 2
 ```
 
-Time O((n+m) log(m+2)), space O(n). The binary-search predicate relies on non-negative capacities and independently selectable decrements; it does not apply to arbitrary signed updates or mandatory exact decrements. LC 3356 also admits a more specialized linear-time solution; this example teaches the general difference-array + binary-search pattern.
+The code takes `O((n + m) log(m + 2))` time and `O(n)` extra space for `n` values and `m` updates. The check works because each update only gives you more room to subtract, and you can skip extra changes. If a different problem requires you to subtract an exact amount, first check whether using more updates still preserves a working answer. LC 3356 also has a faster one-pass solution.
 
 ---
 
@@ -1718,7 +1719,7 @@ Time O((n+m) log(m+2)), space O(n). The binary-search predicate relies on non-ne
 | Best workload | Static array, many reads | Batch updates, then final values |
 | Key formula | P[R+1] − P[L] | D[L] += v; D[R+1] -= v |
 
-Both techniques avoid unnecessary repeated work, but they optimize different operations.
+Choose by the order of operations. Use prefix sums for questions about fixed values. Use a difference array to save a group of updates until you need the final values.
 
 ```text
                    Original Array
@@ -1733,9 +1734,9 @@ Both techniques avoid unnecessary repeated work, but they optimize different ope
    Fast range queries          Fast range additions
 ```
 
-### 16.1 The inverse relationship
+### 16.1 How the two methods undo each other
 
-Using the size-n inclusive convention:
+Use the prefix array with one entry per input value.
 
 ```text
 A = [2,4,1,7,3]
@@ -1746,11 +1747,11 @@ Difference(P) = A
 Prefix(D)     = A
 ```
 
-Mathematically, cumulative sum and adjacent differences are discrete counterparts of integration and differentiation. You do not need calculus to understand or implement them.
+Subtract two neighboring prefix totals to get the one value added between them. Add up the differences to get back the original value at any position. Each method undoes the other.
 
 ### 16.2 Combine Difference Array with Prefix Sum
 
-If you receive a batch of updates followed by a batch of range sum queries, combine the two techniques:
+When all the updates come first and all the questions come after, use both techniques together.
 
 ```text
 Initial array
@@ -1764,7 +1765,7 @@ Build prefix sums of final values               O(n)
 Answer each range query                         O(1)
 ```
 
-For n elements, m updates, and q subsequent queries, total time O(n + m + q), auxiliary space O(n) excluding stored inputs and outputs.
+For `n` elements, `m` updates, and `q` questions, the total time is `O(n + m + q)`. The method uses `O(n)` extra space apart from the input and output.
 
 ```javascript
 const finalArray = applyRangeUpdates([2,4,1,7,3], [[1,3,2]]);
@@ -1773,7 +1774,7 @@ const finalPrefix = buildPaddedPrefix(finalArray);
 console.log(rangeSumPadded(finalPrefix, 1, 3)); // 18
 ```
 
-This works when all updates are completed before the queries, not when queries must observe arbitrary intermediate states.
+Build the prefix totals after the last update. If a question comes earlier, it must use the values from that moment. See Section 17.3 for that case.
 
 ### Checkpoint — apply updates then answer queries
 
@@ -1791,13 +1792,13 @@ Start with `[4, -2, 3, 0]`. Add `2` to inclusive indices `[0,2]`, then add `-1` 
 | Query `[1,3]` | `P[4] - P[1] = 9 - 6 = 3` |
 | Query `[0,0]` | `P[1] - P[0] = 6 - 0 = 6` |
 
-The last update is negative, so its stop marker adds `1` at index `4`. That index is the sentinel and is outside the output.
+The last update subtracts `1`, so its stop mark adds `1` back at index `4`. This is the extra cell after the last result.
 
 </details>
 
 ## 17. Pattern recognition and limitations
 
-### 17.1 Decision guide
+### 17.1 How to choose
 
 ```text
 What does the question ask?
@@ -1836,13 +1837,11 @@ What does the question ask?
 | Two pointers | Move indices to exploit ordering or maintain a relationship | LC 167 |
 | Difference array | Batch additive interval updates | LC 1109 |
 
-Fixed-size sliding windows still work with negative numbers when maintaining sums. The limitation is specifically the common variable-size sum-based shrinking strategy, which assumes a useful monotonic relationship (often from non-negative numbers).
+You can still keep the sum of a fixed-size window when some numbers are negative. The usual grow-and-shrink method for a variable-size window needs a rule that tells you how the sum will move. With zero or positive values, adding an element never lowers the sum. Negative values can break that rule.
 
 ### 17.3 When plain Prefix Sum is not sufficient
 
-Changing one element of an array can affect every prefix value from that element onward. A materialized prefix array may require O(n) time for one point update.
-
-Use a **Fenwick Tree (Binary Indexed Tree)** or a **Segment Tree** when updates and queries are interleaved:
+Changing one element can change every prefix total from that position onward. Updating the saved totals can take `O(n)` time. If updates and questions come in mixed order, a **Fenwick tree** or **segment tree** can keep sums or other combined values up to date.
 
 | Workload | Suitable structure | Update | Query |
 |---|---|---|---|
@@ -1853,7 +1852,7 @@ Use a **Fenwick Tree (Binary Indexed Tree)** or a **Segment Tree** when updates 
 | Range adds, range sums | Two Fenwick trees or lazy segment tree | O(log n) | O(log n) |
 | Range min/max with suitable updates | Segment tree | Often O(log n) | O(log n) |
 
-Plain difference arrays efficiently support additive updates, not arbitrary range assignments, min/max updates, or multiplication with zeros. Those operations may need different structures or specialized algorithms.
+The two-mark rule works for adding or subtracting an amount. If an update sets every value in a range, changes its minimum or maximum, or multiplies by zero, use a method built for that operation.
 
 ## 18. Common mistakes and debugging guide
 
@@ -1877,22 +1876,22 @@ Plain difference arrays efficiently support additive updates, not arbitrary rang
 | Assuming prefix sums are always increasing | Fails with negative numbers | Prefix sums can rise, fall or repeat |
 | Dividing by zero for empty right average | NaN or invalid arithmetic | Apply problem-specific empty-part rule |
 
-### Numeric limits
+### When a number gets too big
 
 For example, n = 100,000 and each value = 100,000 gives a total of `10,000,000,000`, which exceeds the signed 32-bit maximum (`2,147,483,647`).
 
-- C++: use `long long` for sums, differences, counts and intermediate arithmetic when necessary. Cast before subtracting two potentially large `int` values or multiplying large `int` values. Even `long long` has a limit; inspect the constraints.
+- C++: use `long long` for sums, differences, counts and intermediate arithmetic when necessary. Convert at least one value to `long long` before subtracting or multiplying large `int` values. Check the problem limits because `long long` also has a maximum value.
 - JavaScript: `Number` represents integers exactly only within the safe integer range (up to `Number.MAX_SAFE_INTEGER = 9007199254740991` in magnitude). Use `BigInt` consistently if the problem exceeds safe integer arithmetic. Do not mix `Number` and `BigInt` in arithmetic operations.
 - The number of subarrays itself can be as large as n(n+1)/2, so counts can overflow even when individual array values are small.
 
 ### Debugging checklist
 
 1. Write the original indices above the array.
-2. Write the exact meaning and length of the prefix/difference representation.
-3. Trace one normal case, a range starting at 0, a range ending at n−1, and a single-element range.
+2. Write what one cell of the prefix or difference array means and how many cells it has.
+3. Follow the steps for an ordinary range, a range starting at `0`, a range ending at `n - 1`, and a range with just one element.
 4. Check negative values, zeros, and overlapping updates.
-5. Verify outputs against a small brute-force implementation.
-6. Check data types and whether modifying the input is permitted.
+5. Compare your result with the direct method on a small input.
+6. Check that the number type can hold the totals and confirm whether you can change the input.
 
 ---
 
@@ -1902,11 +1901,11 @@ For example, n = 100,000 and each value = 100,000 gives a total of `10,000,000,0
 
 ### Q1. Define Prefix Sum. (2 marks)
 
-A prefix sum is the cumulative sum of elements from the beginning of an array up to a given index. It allows range sum queries on a static array to be answered in constant time after linear-time preprocessing. For an inclusive prefix array, `P[i] = A[0] + A[1] + ... + A[i]`.
+A prefix sum is the total from the first value through a chosen index. For example, `P[i] = A[0] + A[1] + ... + A[i]`. For a fixed array, it takes `O(n)` time to build the totals and `O(1)` time to answer each range sum question.
 
 ### Q2. Define Difference Array. (2 marks)
 
-A difference array stores the difference between each array element and its preceding element, with the first element stored unchanged. It supports efficient additive range updates by modifying only the boundaries of a range. The original values can be reconstructed using a running prefix sum.
+A difference array keeps the first value and stores the change from the previous value at each later index. Each range add changes two marks. A running total gives you the actual values back.
 
 ### Q3. Write the algorithm for Prefix Sum. (5 marks)
 
@@ -1950,7 +1949,7 @@ Example: starting with `[0,0,0,0,0]`, add 3 to [1,3]. Difference markers `[0,3,0
 
 ### Q5. Explain the difference between Prefix Sum and Difference Array. (5 marks)
 
-Prefix Sum precomputes cumulative values to optimize static range queries. Difference Array stores changes at boundaries to optimize batch additive range updates. Prefix Sum answers range sums in O(1) after O(n) preprocessing. Difference Array records an additive update in O(1) and reconstructs the array in O(n). They are inverse operations under a consistent indexing convention.
+For questions about a fixed array, save prefix totals in one `O(n)` pass, then answer each sum question in `O(1)` time. For a group of range adds, record each update in `O(1)` time with a difference array, then spend `O(n)` time finding the final values.
 
 ### Q6. Explain both techniques with proof, complexity and applications. (10 marks)
 
@@ -1958,27 +1957,27 @@ Suggested structure for a long-answer question:
 
 1. Define both techniques.
 2. Draw one indexed example for each technique.
-3. Derive `P[R+1] - P[L]` using cancellation of unwanted elements.
-4. Derive the two boundary updates using an inclusive range.
-5. Write pseudocode for construction, query, update, and reconstruction.
-6. Explain the telescoping-sum relationship and correctness.
+3. Show why `P[R+1] - P[L]` leaves only the values inside the range.
+4. Show where to start and stop an update that includes both ends.
+5. Write the steps for building the arrays, finding a sum, recording an update, and getting the final values.
+6. Show which values cancel and why the result is correct.
 7. Compare time and space complexities.
-8. Mention applications and limitations (static queries, batch updates, dynamic structures).
+8. Explain when to use each method and what changes if updates and questions arrive in mixed order.
 
 ## 20. Technical interview questions and answers
 
 | Question | Interview-ready answer |
 |---|---|
-| What is a prefix sum? | A cumulative sum of elements from the start of an array to a position. |
+| What is a prefix sum? | The total from index 0 through a chosen position. |
 | Why does a range sum take O(1)? | After preprocessing, subtract the prefix before L from the prefix through R. Only two reads and one subtraction are needed. |
-| Why allocate n+1 cells? | An empty prefix with sum zero makes boundary handling uniform. For difference arrays the extra cell is a stop sentinel. |
+| Why use n+1 cells? | The extra prefix cell holds the initial zero. The extra difference cell holds a stop mark after the last element. |
 | Does prefix sum work with negative numbers? | Yes. Its cancellation identity is valid regardless of signs. |
 | Must we create a prefix array? | No. If only the current cumulative sum matters, one running variable is sufficient. |
 | What is a suffix sum? | A cumulative sum from a position to the end, built from right to left. |
 | How to calculate a right sum without a suffix array? | Subtract the appropriate prefix from the original total. Include or exclude the current element as required. |
 | Why seed the frequency map with zero? | It represents the empty prefix and detects subarrays starting at index 0. |
-| Why query a hash map before inserting? | To avoid matching the current prefix with itself when k=0. |
-| Count vs longest subarray? | Count: frequencies. Longest: earliest index for each prefix sum. |
+| Why look up the total before storing the current one? | With k=0, a total could match itself and count an empty subarray. |
+| What should the map store? | To count subarrays, store how often each total appeared. To find the longest one, store the first index where each total appeared. |
 | Can ordinary sliding window solve exact-sum problems with negatives? | Not generally with a sum-based variable window; prefix sum + hash map is often appropriate. |
 | Why subtract at R+1? | Because an inclusive range must still receive the update at R; cancellation begins at the next element. |
 | How do overlapping updates work? | Boundary changes add together; the running sum combines their effects. |
@@ -1987,7 +1986,7 @@ Suggested structure for a long-answer question:
 | Can you query a difference array before reconstruction? | A point value requires a prefix sum of differences; naive lookup can take O(n). A Fenwick tree can improve this. |
 | Why do 2D prefix sums subtract the overlap? | Top and left rectangles both include the top-left overlap; subtract once to avoid double counting. |
 | Can prefix sum answer arbitrary range minimum by subtraction? | No. Min/max do not have the inverse property needed for prefix cancellation. |
-| What if updates and queries alternate? | Consider Fenwick trees or segment trees, depending on the required operations. |
+| What if updates and questions come in mixed order? | Use a Fenwick tree or segment tree if you need sums from the current values after each update. |
 | When do you use a sparse difference array? | When coordinate space is large but the number of boundaries is small. Sort event coordinates and sweep. |
 
 ### Interview explanation template
@@ -1996,17 +1995,17 @@ Use the following reasoning when asked to solve a relevant problem aloud:
 
 1. State the brute-force approach and its complexity.
 2. Identify repeated calculations or repeated range modifications.
-3. Define your cumulative representation or boundary markers precisely.
-4. Derive the formula, including the indexing convention.
+3. Say what each saved total or update mark means.
+4. Show where the formula comes from and which indices it includes.
 5. Walk through a small example.
 6. Cover edge cases and overflow.
-7. State final time and auxiliary space complexity.
+7. Give the time and extra space costs.
 
 ---
 
 ## 21. LeetCode Practice Roadmap
 
-The following is a suggested progression, not an exhaustive list of all problems with these tags. Difficulty refers to the usual LeetCode labels; some problems support multiple approaches. Links are provided for practice; availability and current tags have not been live-verified. Some problems may require premium access.
+Start with Level 1 and move on when you can explain each step of your solution. The difficulty labels come from LeetCode. Some questions have more than one solution, and some may require Premium.
 
 ### Level 1 — Fundamentals (start here)
 
@@ -2174,8 +2173,8 @@ Reconstruct the first rows × cols cells using 2D prefix sum.
 - [ ] I can solve left/right split problems and handle empty portions.
 - [ ] I know why frequency maps are initialized with a zero prefix.
 - [ ] I can count subarrays and find their maximum length with different map strategies.
-- [ ] I understand modulo normalization and prefix XOR.
-- [ ] I can construct and reconstruct an original difference array.
+- [ ] I can put remainders in the range `0` to `k - 1` and use prefix XOR to remove an earlier total.
+- [ ] I can build a difference array and get the original values back.
 - [ ] I can explain why a range update stops at R+1.
 - [ ] I can handle overlapping, negative, and full-array updates.
 - [ ] I can distinguish inclusive and half-open interval updates.
@@ -2185,4 +2184,4 @@ Reconstruct the first rows × cols cells using 2D prefix sum.
 
 ---
 
-**Final takeaway:** Prefix Sum stores accumulated information to answer repeated range queries efficiently. Difference Array stores changes at the boundaries to apply repeated range additions efficiently. The running prefix sum of a difference array reconstructs the actual values. Master the meaning of each index and the cancellation idea, and the formulas become easy to derive.
+**Remember** two prefix totals give you a range sum. Two marks record a range add. Before writing either formula, point to the first and last index in your range.
