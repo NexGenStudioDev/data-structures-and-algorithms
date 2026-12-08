@@ -32,7 +32,7 @@ This chapter includes runnable [JavaScript](./code/index.js) and [Python](./code
 | C (continued) | [Advanced Difference Arrays](#15-advanced-difference-arrays) — update rectangles, scan changes in order, and search for the first answer that works |
 | D | [Comparison and Selection](#16-prefix-sum-vs-difference-array) |
 | E | [Exam and Interview Preparation](#19-exam-ready-answers) |
-| E (continued) | [Practice Roadmap](#21-leetcode-practice-roadmap) and [Cheat Sheet](#22-final-cheat-sheet) |
+| E (continued) | [Practice Roadmap](#21-practice-roadmap) and [Cheat Sheet](#22-final-cheat-sheet) |
 
 ---
 
@@ -379,6 +379,10 @@ For half-open `[L,R)`, it is `P[R] - P[L]`. This also works for an empty half-op
 `P[L]` stops just before the first value you want. `P[R + 1]` includes the last value you want. Subtract the first total from the second to keep just the range.
 
 ![For the array 2, 4, 1, 7, 3, inclusive indices 1 through 3 sit between P[1] and P[4]. Subtracting 2 from 14 gives 12.](./Images/padded-prefix-range.png)
+
+### When the problem starts counting from 1
+
+Some problems number positions `1` through `n`. An inclusive query `[a,b]` becomes `[a - 1,b - 1]` in a zero-based array. That means the padded-prefix formula becomes `P[b] - P[a - 1]`. For example, positions `2` through `4` in `[2,4,1,7,3]` mean indices `1` through `3`. The answer is `14 - 2 = 12`. Pick one numbering system for your calculation and convert only once.
 
 ### JavaScript — reusable template
 
@@ -871,6 +875,18 @@ The longest matching subarray is `[1,-1,5,-2]`. Do not overwrite an earlier inde
 
 For LC 525 (Contiguous Array), treat each `0` as `-1` and each `1` as `+1`. Groups with equal numbers of zeros and ones now add up to zero. Find the longest group that adds up to zero in expected `O(n)` time and `O(n)` extra space.
 
+#### Same input, different map
+
+Try `nums = [1,-1,1]` and `k = 1`. The padded prefix totals are `[0,1,0,1]`. At the last value, the running total is `1` and the earlier total you need is `0`. You have seen `0` twice, at boundaries `0` and `2`.
+
+| Question | What to save | Answer for this input |
+|---|---|---|
+| How many subarrays add up to `1`? | How often each earlier sum appeared | `3`. One match ends at index `0` and two end at index `2`. |
+| How long is the longest subarray that adds up to `1`? | The earliest place each sum appeared | `3`. Start at boundary `0` and end at boundary `3`. |
+| Is there at least one match? | Whether the sum appeared at all | Yes. A set of earlier sums is enough. |
+
+The longest-subarray code above stores the last index included in each earlier prefix, so the empty prefix starts at `-1` in its map. In a map of padded boundaries, the same empty prefix is stored at boundary `0`. Both ways measure the same length when you use their matching formulas.
+
 ### 9.5 Pattern E — Prefix Sum + Modulo
 
 Representative problem: LC 974, Subarray Sums Divisible by K.
@@ -936,6 +952,12 @@ function xorQueries(arr, queries) {
 ```
 
 This is the main idea in LC 1310. JavaScript applies number-based XOR to signed 32-bit integers. For larger integer values, use `BigInt` throughout. The method depends on being able to cancel an earlier prefix. A minimum or maximum has no such cancellation rule.
+
+#### Count subarrays with XOR equal to a target
+
+Use the same counting idea as in Section 9.3. If the running XOR is `x`, an earlier XOR of `x ^ k` gives a range with XOR `k`. Start with the empty XOR `0` counted once. Look up matches before storing the current XOR.
+
+For `[4,2,4]` and `k = 6`, the padded XOR totals are `[0,4,6,2]`. At total `6`, look for `6 ^ 6 = 0`. At total `2`, look for `2 ^ 6 = 4`. Each lookup contributes one match. The two ranges are `[4,2]` and `[2,4]`.
 
 ### 9.8 Pattern H — 2D Prefix Sum (Matrix)
 
@@ -1030,6 +1052,40 @@ long long sumRegion(const vector<vector<long long>>& P,
 ```
 
 Each input row must have the same length. Use row and column numbers inside the grid. For a grid with at least one row and column, building the table takes `O(rows × cols)` time and space. A rectangle sum takes `O(1)` time. In JavaScript, create a new array for each row. With `Array(rows).fill(Array(cols).fill(0))`, all rows would share the same array, so changing one row would change the others.
+
+---
+
+### 9.9 Pattern I — Maximum subarray sum
+
+For a non-empty subarray that ends just before boundary `r`, the sum is `P[r] - P[l]` where `l < r`. The best start for that end is the earlier boundary with the smallest prefix total. Keep that smallest total as you scan.
+
+For `[3,-5,4,-1,2]`, the padded totals are `[0,3,-2,2,1,3]`. At the final boundary, the smallest earlier total is `-2`, so the best sum ending there is `3 - (-2) = 5`. It comes from `[4,-1,2]`, and it is the best sum in the whole array.
+
+```text
+running = 0
+smallestEarlier = 0
+best = -infinity
+for each value:
+    running += value
+    best = max(best, running - smallestEarlier)
+    smallestEarlier = min(smallestEarlier, running)
+return best
+```
+
+Compare with the smallest **earlier** total before adding the current total to your choices. That keeps the selected subarray non-empty. With `[-4,-2,-7]`, the answer is `-2`. Starting `best` at zero would give a wrong answer on that input.
+
+The scan takes `O(n)` time and `O(1)` extra space. If the length has a limit, use the next pattern to keep track of which starts are still allowed.
+
+### 9.10 Pattern J — Keep the useful prefix totals in a deque
+
+A **deque** is a queue that lets you add or remove items at either end. Use it to keep a list of useful start boundaries in order.
+
+- **Best sum with a length limit.** If the end boundary is `r` and the length must be between `a` and `b`, the start can be anywhere from `r - b` through `r - a`. At each end, remove starts from the front that are now too far back. Add the newly allowed start at the back, dropping larger or equal prefix totals from the back first. A newer start with a smaller or equal total gives at least as large a sum and stays allowed longer. The front now gives the smallest allowed prefix total. Skip ends before any valid start is available.
+- **Shortest subarray with sum at least `k`.** At each end, check the front. If the sum from that start reaches `k`, record the length and remove the start, since a later end would only make that same subarray longer. Keep checking the front while it works. Before saving the current boundary as a future start, remove earlier starts from the back whose prefix totals are at least as large as the current one. The newer start will give a sum at least as large and a shorter length for any future end.
+
+For `[2,-1,3]` and `k = 3`, the padded totals are `[0,2,1,4]`. At the last boundary, using the smallest total `0` gives a length of `3`. Starting at boundary `2` instead gives `4 - 1 = 3` with length `1`. This is why the shortest-subarray problem needs more than a single smallest total.
+
+In both methods, each boundary can enter the deque once and leave it once. The scan takes `O(n)` time and uses up to `O(n)` extra space.
 
 ---
 
@@ -1854,6 +1910,14 @@ Changing one element can change every prefix total from that position onward. Up
 
 The two-mark rule works for adding or subtracting an amount. If an update sets every value in a range, changes its minimum or maximum, or multiplies by zero, use a method built for that operation.
 
+### 17.4 Read a value before all updates are finished
+
+With an update-only difference array, the current value at index `i` is the original value plus the sum of the update marks from `0` through `i`. If you need just one value, you can sum those marks without rebuilding the whole array. That can still take `O(n)` for each question.
+
+For example, start with `[4,1,3]`. Add `2` to `[0,1]`, then read index `1`. You get `3`. Next add `-1` to `[1,2]` and read index `1` again. You get `2`. Each question sees only the updates that came before it.
+
+For many such questions, store the update marks in a Fenwick tree. Each range add changes two positions in the tree, and each question asks for a prefix sum of the marks. With the extra stop cell, both the update and the question take `O(log n)` time.
+
 ## 18. Common mistakes and debugging guide
 
 | Mistake | What goes wrong | Correct approach |
@@ -2003,68 +2067,90 @@ Use the following reasoning when asked to solve a relevant problem aloud:
 
 ---
 
-## 21. LeetCode Practice Roadmap
+<a name="21-leetcode-practice-roadmap"></a>
 
-Start with Level 1 and move on when you can explain each step of your solution. The difficulty labels come from LeetCode. Some questions have more than one solution, and some may require Premium.
+## 21. Practice Roadmap
 
-### Level 1 — Fundamentals (start here)
+Each row tells you what to practice. Use the Easy, Medium, and Hard groups as a study order. The LeetCode and HackerRank problems use their platform labels. For the other sites, the group shows where the problem fits in this chapter.
 
-| Status | Problem | Difficulty | Concept |
+A first pass through the patterns:
+
+1. Build a [running sum](#7-running-prefix-sum-space-optimized), then answer [range sums using an extra zero](#6-prefix-sum-with-an-extra-zero-size-n--1).
+2. Practice [splitting the array](#8-suffix-sum-and-leftright-partition), then decide what to save in a map for a [count](#93-pattern-c--count-subarrays-with-sum-k-prefix-sum--hash-map) or a [length](#94-pattern-d--longest-subarray-with-a-given-sum).
+3. Try a [remainder problem](#95-pattern-e--prefix-sum--modulo) and a [target XOR problem](#count-subarrays-with-xor-equal-to-a-target).
+4. Practice [start and stop marks](#13-record-an-inclusive-range-add-in-o1) in one dimension, then try [rectangle sums](#98-pattern-h--2d-prefix-sum-matrix) and [rectangle updates](#153-pattern-c--2d-difference-array-rectangle-updates).
+5. When those feel familiar, try [maximum subarray sum](#99-pattern-i--maximum-subarray-sum), [sweep line](#152-pattern-b--sparse-difference-array--sweep-line), and [questions between updates](#174-read-a-value-before-all-updates-are-finished). The [deque pattern](#910-pattern-j--keep-the-useful-prefix-totals-in-a-deque) prepares you for the length-limited and shortest-subarray problems.
+
+### Easy
+
+Practice what each saved total means. Start with a running sum, then try a range that begins at the first position or has only one value.
+
+| Done | Problem | Platform | Pattern to practice |
 |---|---|---|---|
-| [ ] | [1480. Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) | Easy | Construct cumulative sums |
-| [ ] | [1732. Find the Highest Altitude](https://leetcode.com/problems/find-the-highest-altitude/) | Easy | Running sum + maximum |
-| [ ] | [303. Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | Easy | Padded prefix array |
-| [ ] | [724. Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | Easy | Left/right sums |
-| [ ] | [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/) | Easy | Equilibrium index |
-| [ ] | [2574. Left and Right Sum Differences](https://leetcode.com/problems/left-and-right-sum-differences/) | Easy | Prefix and suffix |
-| [ ] | [1588. Sum of All Odd Length Subarrays](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/) | Easy | Subarray sums; contribution counting alternative |
-| [ ] | [1422. Maximum Score After Splitting a String](https://leetcode.com/problems/maximum-score-after-splitting-a-string/) | Easy | Prefix counts |
-| [ ] | [1413. Minimum Value to Get Positive Step by Step Sum](https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/) | Easy | Minimum running sum |
+| [ ] | [1480. Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) | LeetCode | Construct cumulative sums |
+| [ ] | [1732. Find the Highest Altitude](https://leetcode.com/problems/find-the-highest-altitude/) | LeetCode | Running sum + maximum |
+| [ ] | [303. Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | LeetCode | Padded prefix array |
+| [ ] | [Static Range Sum Queries](https://cses.fi/problemset/task/1646/) | CSES | Padded prefix sums with positions numbered from 1 |
+| [ ] | [724. Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | LeetCode | Left/right sums |
+| [ ] | [Equilibrium Point](https://www.geeksforgeeks.org/problems/equilibrium-point-1587115620/1) | GeeksforGeeks | Compare the two sums without including the current element |
+| [ ] | [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/) | LeetCode | Equilibrium index |
+| [ ] | [2574. Left and Right Sum Differences](https://leetcode.com/problems/left-and-right-sum-differences/) | LeetCode | Prefix and suffix |
+| [ ] | [1588. Sum of All Odd Length Subarrays](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/) | LeetCode | Subarray sums; contribution counting alternative |
+| [ ] | [1422. Maximum Score After Splitting a String](https://leetcode.com/problems/maximum-score-after-splitting-a-string/) | LeetCode | Prefix counts |
+| [ ] | [1413. Minimum Value to Get Positive Step by Step Sum](https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/) | LeetCode | Minimum running sum |
+| [ ] | [1854. Maximum Population Year](https://leetcode.com/problems/maximum-population-year/) | LeetCode | Interval event counts |
+| [ ] | [1893. Check if All the Integers in a Range Are Covered](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) | LeetCode | Coverage counts |
 
-### Level 2 — Core medium questions
+### Medium
 
-| Status | Problem | Difficulty | Concept |
+Choose what to store for each problem. Look for counts, first positions, smallest totals, or start and stop marks.
+
+| Done | Problem | Platform | Pattern to practice |
 |---|---|---|---|
-| [ ] | [2256. Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/) | Medium | Running prefix and suffix averages |
-| [ ] | [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/) | Medium | Compare split sums |
-| [ ] | [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | Related prefix/suffix product technique |
-| [ ] | [1310. XOR Queries of a Subarray](https://leetcode.com/problems/xor-queries-of-a-subarray/) | Medium | Prefix XOR |
-| [ ] | [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Medium | Prefix sum + frequency map |
-| [ ] | [525. Contiguous Array](https://leetcode.com/problems/contiguous-array/) | Medium | Transform values; earliest prefix index |
-| [ ] | [974. Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | Medium | Prefix remainder frequency |
-| [ ] | [523. Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) | Medium | Remainder + earliest index |
-| [ ] | [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/) | Medium | Transform to 0/1, count exact sum |
-| [ ] | [930. Binary Subarrays With Sum](https://leetcode.com/problems/binary-subarrays-with-sum/) | Medium | Prefix counts; sliding window alternative |
-| [ ] | [304. Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) | Medium | 2D prefix sum |
-| [ ] | [1314. Matrix Block Sum](https://leetcode.com/problems/matrix-block-sum/) | Medium | 2D rectangle queries |
-| [ ] | [2438. Range Product Queries of Powers](https://leetcode.com/problems/range-product-queries-of-powers/) | Medium | Prefix sums of exponents; modular exponentiation |
+| [ ] | [2256. Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/) | LeetCode | Running prefix and suffix averages |
+| [ ] | [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/) | LeetCode | Compare split sums |
+| [ ] | [53. Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | LeetCode | Keep the smallest earlier prefix total |
+| [ ] | [3026. Maximum Good Subarray Sum](https://leetcode.com/problems/maximum-good-subarray-sum/) | LeetCode | Keep the smallest earlier prefix for each possible first value |
+| [ ] | [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | LeetCode | Related prefix/suffix product technique |
+| [ ] | [1310. XOR Queries of a Subarray](https://leetcode.com/problems/xor-queries-of-a-subarray/) | LeetCode | Prefix XOR |
+| [ ] | [Count Subarrays with Given XOR K](https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k) | takeUforward | Count earlier prefix XORs that match the needed value |
+| [ ] | [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | LeetCode | Prefix sum + frequency map |
+| [ ] | [525. Contiguous Array](https://leetcode.com/problems/contiguous-array/) | LeetCode | Transform values; earliest prefix index |
+| [ ] | [Largest Subarray with 0 Sum](https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1) | GeeksforGeeks | Save the first position of each prefix sum |
+| [ ] | [Longest Subarray with Sum K](https://takeuforward.org/practice/dsa/longest-subarray-with-sum-k) | takeUforward | Use the earliest matching prefix when values can be negative |
+| [ ] | [974. Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | LeetCode | Prefix remainder frequency |
+| [ ] | [523. Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) | LeetCode | Remainder + earliest index |
+| [ ] | [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/) | LeetCode | Transform to 0/1, count exact sum |
+| [ ] | [930. Binary Subarrays With Sum](https://leetcode.com/problems/binary-subarrays-with-sum/) | LeetCode | Prefix counts; sliding window alternative |
+| [ ] | [304. Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) | LeetCode | 2D prefix sum |
+| [ ] | [1314. Matrix Block Sum](https://leetcode.com/problems/matrix-block-sum/) | LeetCode | 2D rectangle queries |
+| [ ] | [2438. Range Product Queries of Powers](https://leetcode.com/problems/range-product-queries-of-powers/) | LeetCode | Prefix sums of exponents; modular exponentiation |
+| [ ] | [370. Range Addition](https://leetcode.com/problems/range-addition/) | LeetCode | Classic range update template (Premium) |
+| [ ] | [Max Occured in n Ranges](https://www.geeksforgeeks.org/problems/maximum-occured-integer4602/1) | GeeksforGeeks | Track how many ranges cover each position with start and stop marks |
+| [ ] | [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) | LeetCode | 1-indexed range updates |
+| [ ] | [1094. Car Pooling](https://leetcode.com/problems/car-pooling/) | LeetCode | Half-open intervals, capacity |
+| [ ] | [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/) | LeetCode | Difference array + modulo |
+| [ ] | [2536. Increment Submatrices by One](https://leetcode.com/problems/increment-submatrices-by-one/) | LeetCode | 2D difference array |
+| [ ] | [3355. Zero Array Transformation I](https://leetcode.com/problems/zero-array-transformation-i/) | LeetCode | Range decrement capacity |
+| [ ] | [3356. Zero Array Transformation II](https://leetcode.com/problems/zero-array-transformation-ii/) | LeetCode | Difference array + feasibility search |
+| [ ] | [1093. Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) | LeetCode | Cumulative frequencies |
+| [ ] | [307. Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) | LeetCode | Fenwick/segment tree extension |
+| [ ] | [731. My Calendar II](https://leetcode.com/problems/my-calendar-ii/) | LeetCode | Sparse difference events; dynamic overlap |
 
-### Level 3 — Difference array questions
+### Hard
 
-| Status | Problem | Difficulty | Concept |
+Add a second idea when one pass or a simple map is not enough. Some tasks need a deque, a Fenwick tree, or a different way to track which earlier positions are still allowed.
+
+| Done | Problem | Platform | Pattern to practice |
 |---|---|---|---|
-| [ ] | [1854. Maximum Population Year](https://leetcode.com/problems/maximum-population-year/) | Easy | Interval event counts |
-| [ ] | [1893. Check if All the Integers in a Range Are Covered](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) | Easy | Coverage counts |
-| [ ] | [370. Range Addition](https://leetcode.com/problems/range-addition/) | Medium | Classic range update template (Premium) |
-| [ ] | [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) | Medium | 1-indexed range updates |
-| [ ] | [1094. Car Pooling](https://leetcode.com/problems/car-pooling/) | Medium | Half-open intervals, capacity |
-| [ ] | [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/) | Medium | Difference array + modulo |
-| [ ] | [2536. Increment Submatrices by One](https://leetcode.com/problems/increment-submatrices-by-one/) | Medium | 2D difference array |
-| [ ] | [3355. Zero Array Transformation I](https://leetcode.com/problems/zero-array-transformation-i/) | Medium | Range decrement capacity |
-| [ ] | [3356. Zero Array Transformation II](https://leetcode.com/problems/zero-array-transformation-ii/) | Medium | Difference array + feasibility search |
-
-### Level 4 — Advanced and combined patterns
-
-| Status | Problem | Difficulty | Concept |
-|---|---|---|---|
-| [ ] | [1093. Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) | Medium | Cumulative frequencies |
-| [ ] | [307. Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) | Medium | Fenwick/segment tree extension |
-| [ ] | [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | Hard | Prefix sum + monotonic deque |
-| [ ] | [1074. Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) | Hard | Matrix compression + hash map |
-| [ ] | [327. Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) | Hard | Prefix sums + merge sort / ordered structures |
-| [ ] | [731. My Calendar II](https://leetcode.com/problems/my-calendar-ii/) | Medium | Sparse difference events; dynamic overlap |
-| [ ] | [732. My Calendar III](https://leetcode.com/problems/my-calendar-iii/) | Hard | Sweep line or dynamic segment tree |
-| [ ] | [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) | Hard | Greedy + range flip parity / difference events |
+| [ ] | [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | LeetCode | Prefix sum + monotonic deque |
+| [ ] | [Maximum Subarray Sum II](https://cses.fi/problemset/task/1644/) | CSES | Find the smallest prefix among starts that satisfy the length limits |
+| [ ] | [1074. Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) | LeetCode | Matrix compression + hash map |
+| [ ] | [327. Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) | LeetCode | Prefix sums + merge sort / ordered structures |
+| [ ] | [732. My Calendar III](https://leetcode.com/problems/my-calendar-iii/) | LeetCode | Sweep line or dynamic segment tree |
+| [ ] | [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) | LeetCode | Greedy + range flip parity / difference events |
+| [ ] | [Array Manipulation](https://www.hackerrank.com/challenges/crush/problem) | HackerRank | Record the updates, then keep the largest running value |
+| [ ] | [Range Update Queries](https://cses.fi/problemset/task/1651) | CSES | Use a Fenwick tree over difference marks for queries between updates |
 
 ### Self-test exercises (solve before checking examples)
 
